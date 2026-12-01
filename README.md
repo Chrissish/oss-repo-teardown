@@ -1,0 +1,154 @@
+# 开源项目解读分析
+
+**给一个仓库地址，交付一套你能直接用的产物：报告、网页、海报。**
+
+不是再写一份 README 摘要。它解决的是另一件事——**判断该谁读、该读多少、该看哪张图**。
+
+[English](#english) · [安装](#安装) · [用法](#用法) · [产物](#产物长什么样) · [设计原则](#四条设计原则)
+
+---
+
+## 它解决的问题
+
+一份仓库分析报告最常见的毛病不是信息不够，是**信息给错了人、给错了量**。
+
+想判断「这东西跟我有没有关系」的人，拿到 6000 字的模块拆解——成本全花在他不需要的部分。反过来，要做架构评审的人拿到一张「这是什么」的示意图，等于没给。
+
+所以这个技能把产物拆成三档，**由使用者选档，不由模型猜**：
+
+| | 初探 | 全貌 | 深度 |
+|---|---|---|---|
+| 回答的问题 | 这是什么，跟我有没有关系 | 它怎么搭起来的，我该不该用 | 它内部怎么实现，我能不能改 |
+| 阅读时长 | 60 秒 | 8 分钟 | 40 分钟 |
+| 正文字数 | ≤ 500 | 1200–2000 | ≤ 6000 |
+| 图 | 1 张主图 | 3 张 | 3–5 张 |
+| 海报 | 1 张 | 3 张 | 4–6 张 |
+| 代码结构 | 不出现 | 不出现 | 模块级 + 入口文件 |
+
+流程强制在评级后停一次：先给「评级卡 + 三档菜单 + 建议」，等你选完再动手。避免你只想要一张图，模型却已经付了全貌的成本。
+
+## 四条设计原则
+
+1. **先判形态，再选骨架。** 库、CLI、平台、论文复现不该用同一张图。六类形态对应六套骨架（四层系统边界 / 调用栈三明治 / 输入-阶段-输出 / 用户路径 / 方法流水线 / 角色-消息-状态机）。
+2. **档位由读者选。** 模型只负责评级和建议。
+3. **结论用面积表达，不用小字表达。** 按形态该有但仓库没提供的层，必须画在图上——虚线、灰填充、标注「你要自己补」。负空间是信息。
+4. **三件产物信息降序。** 海报 ⊆ 网页 ⊆ 文档。海报里出现文档没有的事实，即为虚构。
+
+## 安装
+
+### WorkBuddy
+
+```bash
+git clone https://github.com/Chrissish/oss-repo-teardown.git \
+  ~/.workbuddy/skills/oss-repo-teardown
+```
+
+重启会话后生效。
+
+### 其他模型 / 其他 agent
+
+`SKILL.md` 是入口，`references/` 三份手册可直接作为约束提示词投喂：
+
+| 文件 | 作用 | 加载时机 |
+|---|---|---|
+| `SKILL.md` | 工作流、卡点、形态表、六条铁律 | 常驻 |
+| `references/playbook.md` | 全量规则：三档边界、三套报告结构、取材策略、证据标注、文风、降级表 | 每次任务 |
+| `references/diagrams.md` | 六套骨架画法、五条图面语法、配色 token、SVG 手写要点 | 画图前 |
+| `references/artifacts.md` | md / html / 海报规范、信息层配方、返工原因 | 出产物时 |
+
+## 用法
+
+三句话，三种深度：
+
+```
+分析一下 https://github.com/deepseek-ai/DeepInfer，我想知道它值不值得读
+```
+→ 触发评级卡，你选「初探」，拿到一张图 + 500 字 + 一张 3:4 海报。
+
+```
+把这个项目的全貌讲清楚，我要做技术选型
+```
+→ 三张图：骨架、主链路、边界决策。不出现任何文件名和类名。
+
+```
+我要给团队做架构评审，需要扩展点和风险清单
+```
+→ 九节深度报告 + 4–6 张海报，断言带 `文件:行号`。
+
+也可以只要提示词：
+
+```
+写一份约束其他模型做开源仓库分析的提示词
+```
+→ 交付三份手册当规格，说明加载顺序。
+
+## 产物长什么样
+
+三件产物共用一套设计 token，串行生成（文档 → 网页 → 海报），改一处下游跟进。
+
+**海报组**：1200×1600，严格 3:4，导出 2400×3200。每张只承担一个结论，组内同一信息层不得出现两张，相邻两张不得使用同一种主视觉形态。
+
+![海报模板](docs/preview-poster.png)
+
+**阅读页**：单文件零依赖，双击离线可开。浅色默认、可切深色，侧栏滚动高亮、阅读进度、卡片折叠、术语 hover。SVG 用 CSS 变量驱动，切主题时图跟着变色。
+
+![阅读页模板](docs/preview-page.png)
+
+## 目录结构
+
+```
+oss-repo-teardown/
+├── SKILL.md                 入口：工作流 + 卡点 + 形态表 + 铁律
+├── references/
+│   ├── playbook.md          全量规则（441 行）
+│   ├── diagrams.md          图面手册：六骨架 + 五语法 + 配色
+│   └── artifacts.md         产物手册：md / html / 海报
+├── assets/
+│   ├── poster-3x4.html      海报骨架，含三色责任样式
+│   └── page-reader.html     阅读页骨架，零依赖
+└── scripts/
+    └── render_poster.py     HTML → 2400×3200 PNG，带尺寸校验
+```
+
+渲染海报：
+
+```bash
+python3 scripts/render_poster.py assets/poster-3x4.html out/poster.png
+# → out/poster.png  2400x3200  ratio 0.750  OK
+```
+
+脚本自动找本机 Chrome，用独立临时 profile 启动 headless，渲染后校验像素尺寸；尺寸不符会列出三条排查方向（容器没固定尺寸 / 内容溢出 / 旧版 Chrome 忽略缩放参数）。
+
+## 边界
+
+它不做这些：
+
+- 不做代码审计、不找漏洞、不给性能优化建议
+- 不替你决定用不用，只给判断依据和门槛
+- 仓库文档可信度 C 级时不推初探档（初探只读 L1，L1 不可信则结论会错）
+- 无法读私有仓库时评级封顶 B，并在产物开头声明「未读取仓库本体」
+
+降级必须显式声明。读者有权知道这份报告是在什么条件下产出的。
+
+## License
+
+MIT
+
+---
+
+## English
+
+**Point it at a repository. Get back three artifacts you can actually use: a report, a web page, and a poster set.**
+
+This is not another README summary. The problem it solves: a repo analysis usually fails not because information is missing, but because **the wrong amount of it is handed to the wrong reader**.
+
+The skill splits output into three tiers — *brief* (60 seconds, one diagram), *overview* (8 minutes, three diagrams), *deep dive* (40 minutes, full review material) — and **the reader picks the tier, not the model**. Before writing anything it classifies the project shape (platform / library / CLI / app / paper reproduction / spec), because a React state library and an inference engine cannot share a diagram skeleton.
+
+Four principles:
+
+1. **Classify shape before choosing a skeleton.** Six shapes, six skeletons.
+2. **The reader chooses depth.** The model only grades and recommends.
+3. **Conclusions occupy area, not footnotes.** Layers the repo doesn't ship are still drawn — dashed, greyed, labelled "build this yourself". Negative space is information.
+4. **Information descends:** poster ⊆ page ⊆ document. A fact in the poster that isn't in the document is fabricated.
+
+Install as a WorkBuddy skill (clone into `~/.workbuddy/skills/`), or feed `SKILL.md` + the three `references/` files to any model as a constraint prompt.
