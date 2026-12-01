@@ -2,9 +2,9 @@
 name: oss-repo-teardown
 display_name: 开源项目解读分析
 display_name_en: Open-Source Project Teardown
-description: 阅读并拆解开源技术仓库，按「初探 / 全貌 / 深度」三档产出分析产物——Markdown 事实源、单文件 HTML 阅读页、3:4 海报组。当用户给出 GitHub 地址或本地仓库路径并要求分析项目、讲清架构、做技术选型判断、画架构图、做项目初探海报，或要求撰写一份约束其他模型做仓库分析的提示词时使用。Keywords: 开源仓库分析, 仓库拆解, 项目初探, 架构图, 技术选型报告, repo analysis, architecture teardown.
+description: 阅读并拆解开源技术仓库，按「初探 / 全貌 / 深度」三档产出分析产物——Markdown 事实源、单文件 HTML 阅读页、3:4 海报组。当用户给出 GitHub 地址或本地仓库路径并要求分析项目、讲清架构、做技术选型判断、画架构图、做项目初探海报，或要求撰写一份约束其他模型做仓库分析的提示词时使用。关键词：开源仓库分析, 仓库拆解, 项目初探, 架构图, 技术选型报告, repo analysis, architecture teardown.
 description_zh: 面向开源仓库的分级解读引擎。先判项目形态（平台 / 库 / 工具 / 应用 / 算法复现 / 规范）再选架构图骨架，按文档可信度评级把产物分成初探、全貌、深度三档，由使用者选档而不是模型猜。每档交付三件互相约束的产物：Markdown 事实源、零依赖单文件 HTML、1200×1600 海报组，附带海报渲染脚本与两套版式模板。触发词：开源项目解读、仓库分析、架构拆解、技术选型、初探海报、写一份仓库分析提示词。
-description_en: A tiered reading engine for open-source repositories. Classifies project shape first (platform / library / CLI / app / paper reproduction / spec) to pick the right diagram skeleton, grades documentation credibility, then produces brief, overview, or deep-dive artifacts — the reader chooses the depth, never the model. Each tier ships three mutually constrained artifacts: a Markdown source of truth, a zero-dependency single-file HTML reader, and a 1200x1600 poster set, plus a poster render script and two layout templates. Use for repo analysis, architecture teardown, build-vs-adopt decisions, project briefs, or writing a constraint prompt for another model.
+description_en: A tiered reading engine for open-source repositories. Classifies project shape first (platform / library / CLI / app / paper reproduction / spec) to pick the right diagram skeleton, grades documentation credibility, then produces brief, overview, or deep-dive artifacts — the reader chooses the depth, never the model. Each tier ships three mutually constrained artifacts — a Markdown source of truth, a zero-dependency single-file HTML reader, and a 1200x1600 poster set, plus a poster render script and two layout templates. Use for repo analysis, architecture teardown, build-vs-adopt decisions, project briefs, or writing a constraint prompt for another model.
 category: development
 version: 1.0.0
 author: Chrissish
