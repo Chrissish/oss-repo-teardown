@@ -11,15 +11,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>REPO · 档位 · 一句话结论</title>
 <style>
+/* 配色跟 assets/themes.css 的 A 素灰走：底色不用纯白，红绿不进画面。
+   语义只用两个色相 —— 走得通=主色、有代价=强调、不行=中性灰。
+   --c-data / --c-risk 保留旧名，值已改指蓝与灰，改主题时只动这几行。 */
 :root{
-  --bg:#FFFFFF; --panel:#F7F8FA; --ink:#232B36; --muted:#5B6573;
-  --line:#DFE4EB; --c-primary:#2450C8; --c-data:#1A7F37; --c-warn:#B26A0A;
-  --c-risk:#CF222E; --c-neutral:#EEF1F5; --code:#F0F2F5;
+  --bg:#F2F2F5; --panel:#FCFCFD; --ink:#18191C; --muted:#68696E;
+  --line:#B3B5BA; --c-primary:#4D628B; --c-data:#4D628B; --c-warn:#795E39;
+  --c-risk:#8B8C91; --c-neutral:#E7E7EB; --code:#EBEBEF;
 }
 [data-theme="dark"]{
-  --bg:#0D1117; --panel:#161B22; --ink:#E6EDF3; --muted:#8B949E;
-  --line:#30363D; --c-primary:#6B8FDB; --c-data:#3FB950; --c-warn:#D29922;
-  --c-risk:#F85149; --c-neutral:#1C2128; --code:#1C2128;
+  --bg:#15161A; --panel:#212226; --ink:#EBEBEF; --muted:#B1B2B8;
+  --line:#3F4045; --c-primary:#8CA2CB; --c-data:#8CA2CB; --c-warn:#BD8F56;
+  --c-risk:#818288; --c-neutral:#27282D; --code:#1B1C20;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -157,12 +160,15 @@ figcaption{font-size:13.5px;color:var(--muted);line-height:1.7;margin-top:18px;
         <text x="83" y="120" text-anchor="middle" font-size="11" fill="var(--muted)">谁在调它</text>
         <line x1="166" y1="105" x2="222" y2="105" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#ar)"/>
         <text x="194" y="96" text-anchor="middle" font-size="10" fill="var(--muted)">请求</text>
-        <rect x="230" y="70" width="180" height="70" rx="8" fill="var(--c-neutral)" stroke="var(--line)"/>
+        <!-- 本仓库 = 主色：填充用主色的低配，描边用主色实线；缺失层 = 强调色虚线 -->
+        <rect x="230" y="70" width="180" height="70" rx="8"
+              fill="color-mix(in srgb,var(--c-primary) 14%,var(--panel))" stroke="var(--c-primary)" stroke-width="1.6"/>
         <text x="320" y="100" text-anchor="middle" font-size="13" fill="var(--ink)">本仓库</text>
         <text x="320" y="120" text-anchor="middle" font-size="11" fill="var(--muted)">核心动作</text>
         <line x1="418" y1="105" x2="474" y2="105" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#ar)"/>
         <text x="446" y="96" text-anchor="middle" font-size="10" fill="var(--muted)">结果</text>
-        <rect x="482" y="70" width="150" height="70" rx="8" fill="none" stroke="var(--c-warn)" stroke-dasharray="5 4"/>
+        <rect x="482" y="70" width="150" height="70" rx="8"
+              fill="color-mix(in srgb,var(--c-warn) 12%,var(--panel))" stroke="var(--c-warn)" stroke-dasharray="5 4"/>
         <text x="557" y="100" text-anchor="middle" font-size="13" fill="var(--c-warn)">缺失层</text>
         <text x="557" y="120" text-anchor="middle" font-size="11" fill="var(--muted)">你要自己补</text>
       </svg>
