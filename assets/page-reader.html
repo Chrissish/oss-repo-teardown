@@ -11,13 +11,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>REPO · 档位 · 一句话结论</title>
 <style>
-/* 配色跟 assets/themes.css 的 A 素灰走：底色不用纯白，红绿不进画面。
-   语义只用两个色相 —— 走得通=主色、有代价=强调、不行=中性灰。
-   --c-data / --c-risk 保留旧名，值已改指蓝与灰，改主题时只动这几行。 */
+/* 配色跟 assets/themes.css 的 A 素灰走：底色不用纯白，绿色不进画面。
+   结构位两个色相 —— 走得通=主色、有代价=强调；
+   判定位一个色相 —— 不行/风险=警示红，只出现在 callout 与判定标签上。
+   --c-data / --c-risk 保留旧名，值改指主色与警示红，改主题时只动这几行。 */
 :root{
   --bg:#F2F2F5; --panel:#FCFCFD; --ink:#18191C; --muted:#68696E;
   --line:#B3B5BA; --c-primary:#4D628B; --c-data:#4D628B; --c-warn:#795E39;
-  --c-risk:#8B8C91; --c-neutral:#E7E7EB; --code:#EBEBEF;
+  --c-risk:#A43D43; --c-risk-soft:#F8EAEB; --c-neutral:#E7E7EB; --code:#EBEBEF;
   --font-display:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",serif;
   --font-text:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
   --font-mono:"SF Mono",ui-monospace,Menlo,monospace;
@@ -25,7 +26,7 @@
 [data-theme="dark"]{
   --bg:#15161A; --panel:#212226; --ink:#EBEBEF; --muted:#B1B2B8;
   --line:#3F4045; --c-primary:#8CA2CB; --c-data:#8CA2CB; --c-warn:#BD8F56;
-  --c-risk:#818288; --c-neutral:#27282D; --code:#1B1C20;
+  --c-risk:#CD797F; --c-risk-soft:#2A1719; --c-neutral:#27282D; --code:#1B1C20;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -105,7 +106,8 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.7;margin-top:18px;let
 /* 风险 / 边界提示 */
 .callout{border-left:3px solid var(--c-warn);background:var(--panel);border-radius:0 10px 10px 0;
   padding:16px 20px;margin:22px 0;font-size:15px;line-height:1.7}
-.callout.risk{border-left-color:var(--c-risk)}
+.callout.risk{border-left-color:var(--c-risk);background:var(--c-risk-soft)}
+.callout.risk strong{color:var(--c-risk)}
 .callout.ok{border-left-color:var(--c-data)}
 
 /* 移动端：侧栏变顶部横向目录 */

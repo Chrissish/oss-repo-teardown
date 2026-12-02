@@ -16,10 +16,11 @@
     5. scripts/render_poster.py 渲染，缩到 350px 验收
 
   ── 配色（详见 references/diagrams.md）──────────────────────
-  这是信息图，不是 UI 状态栏。中性承担 90% 面积，只有两个色相：
-    主色 b —— 主线 / 本仓库 / 走得通
-    强调 a —— 缺口 / 代价
-  红与绿不进画面。「不行」用中性灰表达为「不适用」，不是「危险」。
+  这是信息图，不是 UI 状态栏。中性承担 90% 面积，彩色分两个用途：
+    结构位（b/a）—— 主色 b 管主线 / 本仓库 / 走得通，强调 a 管缺口 / 代价。
+    判定位（r）  —— 警示红只说「不行」：判定芯片、判定色条、图例。
+  红不外溢到标题、层名、底纹、连线；绿色始终不进画面 ——「行」靠主色与
+  位置（第一行、带底纹）表达，不靠绿灯。
 
   五套主题（A–E）任选一套，换 <html data-theme> 即可，版式不动。
 
@@ -90,6 +91,7 @@ html, html[data-theme="a-light"]{
   --n6:#47484D; --n7:#18191C;
   --b900:#293854; --b700:#4D628B; --b300:#9DAFCE; --b100:#E7EEFB;
   --a800:#574125; --a600:#795E39; --a300:#D6C3A4; --a100:#F5EDDF;
+  --r900:#642B2F; --r700:#A43D43; --r300:#CE979B; --r100:#F8EAEB;
 }
 html[data-theme="a-dark"]{
   --bg:#15161A;
@@ -98,6 +100,7 @@ html[data-theme="a-dark"]{
   --n6:#B1B2B8; --n7:#EBEBEF;
   --b900:#C3D1E7; --b700:#8CA2CB; --b300:#43629B; --b100:#182337;
   --a800:#DABB8F; --a600:#BD8F56; --a300:#5E4626; --a100:#241B0E;
+  --r900:#E0AEB2; --r700:#CD797F; --r300:#72363A; --r100:#381B1D;
 }
 
 /* ═══ B · 暖砂纸 Sand（墨绿） ════════════════════════════════ */
@@ -108,6 +111,7 @@ html[data-theme="b-light"]{
   --n6:#5C5344; --n7:#221E17;
   --b900:#1C4038; --b700:#306053; --b300:#8FBAA9; --b100:#D8EBE3;
   --a800:#613C22; --a600:#8B5A39; --a300:#D8B597; --a100:#F1DFCA;
+  --r900:#652B29; --r700:#A63E3A; --r300:#D09795; --r100:#F5DFDE;
 }
 html[data-theme="b-dark"]{
   --bg:#13100B;
@@ -116,6 +120,7 @@ html[data-theme="b-dark"]{
   --n6:#BDB2A0; --n7:#F1EBE0;
   --b900:#96D0BE; --b700:#5EB49C; --b300:#3C6155; --b100:#12241E;
   --a800:#DEBC9E; --a600:#BF865A; --a300:#5E3F28; --a100:#23180C;
+  --r900:#E0B0AE; --r700:#CD7C79; --r300:#6D3533; --r100:#311918;
 }
 
 /* ═══ C · 石墨夜 Graphite（靛紫） ═══════════════════════════ */
@@ -126,6 +131,7 @@ html[data-theme="c-light"]{
   --n6:#48435A; --n7:#17141F;
   --b900:#322C66; --b700:#564E9D; --b300:#ABA3D7; --b100:#E3DFF5;
   --a800:#604622; --a600:#836235; --a300:#DAC39F; --a100:#F5EBDB;
+  --r900:#632C34; --r700:#A23F4C; --r300:#CD989F; --r100:#F5E2E4;
 }
 html[data-theme="c-dark"]{
   --bg:#0E0D13;
@@ -134,6 +140,7 @@ html[data-theme="c-dark"]{
   --n6:#B0AAC4; --n7:#EAE7F2;
   --b900:#C7C2E7; --b700:#9F99D1; --b300:#423B85; --b100:#1B1733;
   --a800:#D8B78B; --a600:#BB8B50; --a300:#574026; --a100:#221A0E;
+  --r900:#E0AEB5; --r700:#CD7984; --r300:#6C333A; --r100:#2F171A;
 }
 
 /* ═══ D · 雾蓝 Frost（海军蓝） ══════════════════════════════ */
@@ -144,6 +151,7 @@ html[data-theme="d-light"]{
   --n6:#434D5C; --n7:#141A24;
   --b900:#1C2A42; --b700:#35496C; --b300:#8CA6CB; --b100:#DBE4F2;
   --a800:#563E1E; --a600:#795B31; --a300:#D9C19A; --a100:#F2E4CA;
+  --r900:#642B30; --r700:#A43D45; --r300:#CE979C; --r100:#F4DEE0;
 }
 html[data-theme="d-dark"]{
   --bg:#0D1219;
@@ -152,6 +160,7 @@ html[data-theme="d-dark"]{
   --n6:#ACB8C6; --n7:#E7EDF4;
   --b900:#B3C6E2; --b700:#7693C1; --b300:#3E587D; --b100:#162032;
   --a800:#D6B486; --a600:#BA894C; --a300:#574226; --a100:#221A0E;
+  --r900:#E0AEB2; --r700:#CD7980; --r300:#6F3439; --r100:#33191B;
 }
 
 /* ═══ E · 墨青 Teal（墨青） ═════════════════════════════════ */
@@ -162,6 +171,7 @@ html[data-theme="e-light"]{
   --n6:#455250; --n7:#141C1B;
   --b900:#1B3A3F; --b700:#305C62; --b300:#7CB8C2; --b100:#CFE5E9;
   --a800:#5C4220; --a600:#7E5F34; --a300:#DBC49F; --a100:#EDDEC2;
+  --r900:#632C31; --r700:#A23F47; --r300:#CD989D; --r100:#F2D9DB;
 }
 html[data-theme="e-dark"]{
   --bg:#080D0E;
@@ -170,6 +180,7 @@ html[data-theme="e-dark"]{
   --n6:#A4B1B0; --n7:#E5ECEB;
   --b900:#84C7CF; --b700:#4FA5AF; --b300:#2D555A; --b100:#0E1F22;
   --a800:#D8B88A; --a600:#B98D4C; --a300:#523E22; --a100:#211A0B;
+  --r900:#E0AEB2; --r700:#CD7980; --r300:#6F3439; --r100:#2D1618;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -212,8 +223,12 @@ h1 em{font-style:normal;color:var(--b700)}
 .legend .k1{background:var(--b100);border-color:var(--b700)}
 .legend .k2{background:var(--a100);border-color:var(--a600)}
 .legend .k3{background:var(--n1);border-color:var(--n4)}
+.legend .k4{background:var(--r100);border-color:var(--r700)}
 
-/* ── 版式 B：卡片行。画不出图时用，有边框有底色，不是纯文字 ── */
+/* ── 版式 B：卡片行。画不出图时用，有边框有底色，不是纯文字 ──
+   .y 走得通（主色） / .m 有代价（强调） / .x 不行·不可用（警示红）
+   .n 中性：范围外、外部依赖这类不含判断的行，用它。
+   「不行」不能用 .n —— 灰读成「没提」，红才读成「这条路不通」。 */
 .rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;margin-top:26px}
 .row{flex:1;display:flex;align-items:center;gap:22px;position:relative;
   background:var(--n1);border:2px solid var(--n3);border-radius:12px;
@@ -221,11 +236,13 @@ h1 em{font-style:normal;color:var(--b700)}
 .row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px}
 .row.y::before{background:var(--b700)}
 .row.m::before{background:var(--a600)}
+.row.x::before{background:var(--r700)}
 .row.n::before{background:var(--n4)}
 .row .k{flex:none;font-size:34px;font-weight:600;line-height:1.2}
 .row .v{flex:none;font-size:32px;font-weight:600;padding:6px 16px;border-radius:8px;border:2px solid}
 .row.y .v{color:var(--b900);border-color:var(--b300);background:var(--b100)}
 .row.m .v{color:var(--a800);border-color:var(--a300);background:var(--a100)}
+.row.x .v{color:var(--r900);border-color:var(--r300);background:var(--r100)}
 .row.n .v{color:var(--n6);border-color:var(--n3);background:var(--n2)}
 .row .d{flex:1;font-size:28px;color:var(--n6);line-height:1.45;text-align:right}
 </style>
@@ -358,6 +375,7 @@ h1 em{font-style:normal;color:var(--b700)}
   </svg>
   </div>
 
+  <!-- 图例 3–4 项。画面里出现判定红时，把 k3 换成 k4，图例跟图对齐 -->
   <div class="legend">
     <span><i class="k1"></i>本仓库提供</span>
     <span><i class="k2"></i>需自行补齐</span>
