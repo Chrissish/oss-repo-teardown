@@ -4,11 +4,13 @@
 
 Usage:
     render_poster.py poster.html poster.png
-    render_poster.py src/01-cover.html posters/01-cover.png --scale 2
+    render_poster.py src/01-position.html posters/01-position.png
     render_poster.py --all posters/src            # batch: out beside the src dir
 
-Design contract: the page must be exactly 1200x1600 CSS px with
-html,body{overflow:hidden}. Export at --scale 2 gives 2400x3200.
+Design contract: the page must be exactly 1080x1440 CSS px with
+html,body{overflow:hidden}. Export at --scale 2 gives 2160x2880.
+1080 wide is the social-media standard: readers see it at ~350px, so
+type must be sized for the scaled-down view, not the canvas.
 
 Exit code 1 if a rendered file misses the expected pixel size.
 """
@@ -124,7 +126,7 @@ def main():
     ap.add_argument("--all", metavar="DIR", help="batch mode: every *.html in DIR")
     ap.add_argument("--out", metavar="DIR", help="output dir for batch mode")
     ap.add_argument("--scale", type=float, default=2, help="device scale factor (default 2)")
-    ap.add_argument("--size", default="1200x1600", help="CSS size, default 1200x1600")
+    ap.add_argument("--size", default="1080x1440", help="CSS size, default 1080x1440")
     ap.add_argument("--chrome", help="path to Chrome binary")
     ap.add_argument("--legacy-headless", action="store_true", help="use old --headless flag")
     ap.add_argument("--keep-sandbox", action="store_true",
@@ -162,7 +164,7 @@ def main():
     if not ok_all:
         print("\nsize mismatch. Usual causes:")
         print("  - html,body not fixed to %dx%d with overflow:hidden" % (w, h))
-        print("  - content overflows 1600px, so Chrome clipped the bottom")
+        print("  - content overflows 1440px, so Chrome clipped the bottom")
         print("  - an old Chrome ignoring --force-device-scale-factor")
         sys.exit(1)
     print("\ndone: %d poster(s)" % len(jobs))

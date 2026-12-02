@@ -91,7 +91,9 @@ git clone https://github.com/Chrissish/oss-repo-teardown.git \
 
 三件产物共用一套设计 token，串行生成（文档 → 网页 → 海报），改一处下游跟进。
 
-**海报组**：1200×1600，严格 3:4，导出 2400×3200。每张只承担一个结论，组内同一信息层不得出现两张，相邻两张不得使用同一种主视觉形态。
+**海报组**：1080×1440（3:4，自媒体标准尺寸），导出 2160×2880。每张只承担一个结论，组内同一信息层不得出现两张，相邻两张不得使用同一种组件。
+
+海报是发给公众号和小红书的，读者看到的宽度只有 **350px 左右**——1080px 的图会被压到 0.324 倍。所以字号按「压完之后多大」倒推：正文 ≥ 46px（显示约 15pt），主标题 88px（约 28pt）。任何承载信息的文字小于 40px，就等于没写。交付前把成品缩到 350px 读一遍，有一个字不清就返工。
 
 ![海报模板](docs/preview-poster.png)
 
@@ -109,17 +111,17 @@ oss-repo-teardown/
 │   ├── diagrams.md          图面手册：六骨架 + 五语法 + 配色
 │   └── artifacts.md         产物手册：md / html / 海报
 ├── assets/
-│   ├── poster-3x4.html      海报骨架，含三色责任样式
+│   ├── poster-3x4.html      海报骨架，三种组件 + 字号表（1080×1440）
 │   └── page-reader.html     阅读页骨架，零依赖
 └── scripts/
-    └── render_poster.py     HTML → 2400×3200 PNG，带尺寸校验
+    └── render_poster.py     HTML → 2160×2880 PNG，带尺寸校验
 ```
 
 渲染海报：
 
 ```bash
 python3 scripts/render_poster.py assets/poster-3x4.html out/poster.png
-# → out/poster.png  2400x3200  ratio 0.750  OK
+# → out/poster.png  2160x2880  ratio 0.750  OK
 ```
 
 脚本自动找本机 Chrome，用独立临时 profile 启动 headless，渲染后校验像素尺寸；尺寸不符会列出三条排查方向（容器没固定尺寸 / 内容溢出 / 旧版 Chrome 忽略缩放参数）。
