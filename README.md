@@ -47,14 +47,19 @@ git clone https://github.com/Chrissish/oss-repo-teardown.git \
 
 ### 其他模型 / 其他 agent
 
-`SKILL.md` 是入口，`references/` 三份手册可直接作为约束提示词投喂：
+`SKILL.md` 是入口，`references/` 六份文件分两次加载：评级前只读常驻的部分，选完档再读对应那一档。
 
 | 文件 | 作用 | 加载时机 |
 |---|---|---|
 | `SKILL.md` | 工作流、卡点、形态表、六条铁律 | 常驻 |
-| `references/playbook.md` | 全量规则：三档边界、三套报告结构、取材策略、证据标注、文风、降级表 | 每次任务 |
+| `references/core.md` | 常驻核心：判据、形态路由、取材评级、证据、文风、降级、禁止、自检 | 每次任务，评级前 |
+| `references/tier-brief.md` | 初探档：五问边界、主图要求、≤500 字结构、单张定位层海报 | 选了初探才读 |
+| `references/tier-overview.md` | 全貌档：减法原则、保留/删除清单、3 图 3 海报分工 | 选了全貌才读 |
+| `references/tier-deep.md` | 深度档：九节结构、四类证据全开、4–6 张海报分工 | 选了深度才读 |
 | `references/diagrams.md` | 六套骨架画法、五条图面语法、配色 token、SVG 手写要点 | 画图前 |
-| `references/artifacts.md` | md / html / 海报规范、信息层配方、返工原因 | 出产物时 |
+| `references/artifacts.md` | md / html / 海报规范、高度预算、返工原因 | 出产物时 |
+
+分档加载不只是省上下文：**档位规则和档位一起到位**，避免写初探时被深度档的要求带偏。
 
 ## 用法
 

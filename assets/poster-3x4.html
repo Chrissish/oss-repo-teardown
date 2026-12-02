@@ -1,15 +1,26 @@
 <!DOCTYPE html>
 <!--
-  3:4 海报骨架 · 1200×1600
+  3:4 技术版面 · 1200×1600 · 阅读流畅型（不是杂志封面）
   用法：
-    1. 复制本文件为 posters/src/01-xxx.html
-    2. 改 <title>、页眉右标签、页脚编号与仓库名
-    3. 在 <div class="mid"> 里替换内容；body 加 class="dark" 切深色
+    1. 复制为 posters/src/01-xxx.html
+    2. 改 <title>、meta 行（仓库 / 图号 / 信息层）
+    3. 标题一行写完，导语一行，正文块放 .stack 里
     4. scripts/render_poster.py posters/src/01-xxx.html posters/01-xxx.png
-  约束：主标题 ≤14 字 / 单行正文 ≤28 字 / 信息块 ≤5 个 / 安全边距 96px
+
+  高度预算（内容区 ≈ 1300px，先算再排）：
+    标题区 130 / 数字块 170 / 结论条 90 / 每条 band 或表格行 90–110
+    块数不足时就加内容，不许靠间距或拉伸填空。
+
+  填满高度的三种合法做法（其余都是错的）：
+    a. 加一条「本层结论」行（.band .sum）
+    b. 把并列卡改成表格行（.tbl / .steps，行内自带分隔线）
+    c. 主图做成按目标尺寸设计的 SVG，占 55%–65% 高度
+
+  禁止：页脚栏、页码、封面式 70px 大标题、justify-content:space-between 造间距、
+        把容器拉高再居中内容（空白只是从块间挪进块内）。
 -->
 <html lang="zh-CN"><head><meta charset="UTF-8">
-<title>REPO · 信息层 · 一句话结论</title>
+<title>REPO · 图号 · 一句话结论</title>
 <style>
 :root{
   --bg:#FFFFFF; --card:#F7F8FA; --ink:#1F2328; --muted:#57606A;
@@ -28,116 +39,165 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 body{background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
   -webkit-font-smoothing:antialiased}
-.page{width:1200px;height:1600px;padding:84px 96px 76px;display:flex;flex-direction:column}
+.page{width:1200px;height:1600px;padding:60px 80px 56px;display:flex;flex-direction:column}
 
-/* ── 页眉 ── */
-.top{display:flex;justify-content:space-between;align-items:baseline;
-  font-size:18px;color:var(--muted);letter-spacing:.14em;font-weight:500}
-.top .r{letter-spacing:.02em;font-weight:400}
-.rule{height:1px;background:var(--line);margin:22px 0 0}
+/* ── 元信息行：仓库 · 图号 · 信息层。唯一的分隔线，1px，不抢视线 ── */
+.meta{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:13px;letter-spacing:.1em;color:var(--muted);font-weight:500;
+  padding-bottom:14px;border-bottom:1px solid var(--line)}
+.meta .r{letter-spacing:.04em;font-weight:400}
 
-/* ── 主体：内容少用 .center，内容多用 .fill ── */
-.mid{flex:1;display:flex;flex-direction:column}
-.mid.center{justify-content:center}
-.mid.fill{justify-content:flex-start;padding-top:52px;gap:26px}
+/* ── 标题区：紧接内容，不居中，不摆大字 ── */
+.head{padding-top:28px}
+h1{font-size:46px;line-height:1.24;font-weight:600;letter-spacing:-.02em}
+.deck{font-size:19px;line-height:1.55;color:var(--muted);margin-top:12px;max-width:1000px}
 
-/* ── 标题组 ── */
-h1{font-size:70px;line-height:1.18;font-weight:600;letter-spacing:-.022em}
-.sub{font-size:22px;line-height:1.6;color:var(--muted);margin-top:20px}
-.kicker{font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:14px}
+/* ── 正文区：撑满剩余高度 ── */
+.stack{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px;padding-top:30px}
+.grow{flex:1;min-height:0;display:flex;flex-direction:column}
+.tail{margin-top:auto}
 
-/* ── 数字块（定位层） ── */
-.nums{display:flex;gap:18px;margin-top:44px}
-.num{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 24px}
-.num b{display:block;font-size:44px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.num span{display:block;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
+/* ── 章节标签：小块大写字，横向分段用 ── */
+.label{font-size:12.5px;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
 
-/* ── 分层 band（结构层） ── */
-.bands{display:flex;flex-direction:column;gap:14px;margin-top:40px}
-.band{border-radius:12px;padding:20px 22px;display:flex;align-items:center;gap:20px;
-  border:1px solid var(--line);background:var(--card)}
-.band .tag{width:118px;flex:none;font-size:12px;letter-spacing:.1em;color:var(--muted)}
+/* ── 图：SVG 撑满容器 ── */
+.figure{flex:1;min-height:0;display:flex;flex-direction:column}
+.figure svg{flex:1;min-height:0;width:100%;display:block}
+.figure figcaption{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:12px}
+
+/* ── 数字块 ── */
+.nums{display:flex;gap:16px}
+.nums.grow>*{display:flex;flex-direction:column;justify-content:center}
+.num{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 22px}
+.num b{display:block;font-size:42px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.num span{display:block;font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+/* ── 分层 band：flex:1 自动均分高度，填满不塌缩 ── */
+.bands{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.band{flex:1;border-radius:10px;padding:16px 20px;display:flex;flex-direction:column;
+  justify-content:center;gap:9px;border:1px solid var(--line);background:var(--card)}
+.band .line{display:flex;align-items:center;gap:18px}
+.band .tag{width:120px;flex:none;font-size:12.5px;letter-spacing:.08em;color:var(--muted)}
+.band .sum{font-size:13.5px;color:var(--muted);line-height:1.5;padding-left:138px;
+  border-top:1px solid var(--line);padding-top:9px}
 .band .chips{display:flex;gap:10px;flex-wrap:wrap;flex:1}
-.chip{font-size:15px;line-height:1.35;padding:10px 14px;border-radius:8px;
+.chip{font-size:15px;line-height:1.35;padding:9px 13px;border-radius:7px;
   background:var(--bg);border:1px solid var(--edge)}
-/* 责任三态：本仓库 / 需自建 / 外部 */
 .own{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,transparent)}
 .need{border:1px dashed var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent)}
 .ext{border-color:var(--edge);background:var(--neutral);color:var(--muted)}
-.band .say{width:186px;flex:none;font-size:13px;color:var(--muted);line-height:1.5;text-align:right}
+.band .say{width:180px;flex:none;font-size:13px;color:var(--muted);line-height:1.5;text-align:right}
 
-/* ── 图注 ── */
-.note{border-left:3px solid var(--primary);padding:6px 0 6px 22px;
-  font-size:21px;line-height:1.6;font-weight:500}
-.note.w{border-left-color:var(--warn)}
-.note.r{border-left-color:var(--risk)}
+/* ── 行式清单：一行一条，左标签右结论，靠分隔线成节奏 ── */
+.rows{display:flex;flex-direction:column}
+.rows.grow{flex:1;min-height:0;justify-content:center;gap:2px}
+.row{display:flex;align-items:baseline;gap:22px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row .k{width:200px;flex:none;font-size:15px;font-weight:600}
+.row .v{flex:1;font-size:14.5px;color:var(--muted);line-height:1.55}
 
-/* ── 对照卡（机制层 / 风险层） ── */
-.cols{display:flex;gap:18px}
-.col{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;
+/* ── 对照卡 ── */
+.cols{display:flex;gap:16px}
+.cols.grow>*{display:flex;flex-direction:column;justify-content:center}
+.col{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;
   border-left:3px solid var(--primary)}
 .col.w{border-left-color:var(--warn)}
 .col.r{border-left-color:var(--risk)}
-.col .k{font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.col .k{font-size:12.5px;letter-spacing:.1em;color:var(--muted)}
 .col .t{font-size:19px;font-weight:600;margin-top:10px;line-height:1.45}
 .col .d{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.6}
 
-/* ── 页脚 ── */
-.foot{display:flex;justify-content:space-between;align-items:baseline;
-  font-size:16px;color:var(--muted);letter-spacing:.04em;margin-top:26px}
+/* ── 图例：紧跟图形，不缩到角落 ── */
+.legend{display:flex;gap:22px;font-size:13px;color:var(--muted);padding-top:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:baseline}
+
+
+/* ── 纵向步骤条：8 行等分，靠分隔线成节奏 ── */
+.steps{flex:1;min-height:0;display:flex;flex-direction:column}
+.step{flex:1;display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:none}
+.step .n{width:34px;flex:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.step .nm{width:150px;flex:none;font-size:17px;font-weight:600}
+.step .ds{flex:1;font-size:14px;color:var(--muted);line-height:1.5}
+.step .badge{font-size:12.5px;padding:5px 11px;border-radius:20px;border:1px solid var(--edge);color:var(--muted)}
+.step .badge.hot{border-color:var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+
+/* ── 判定表：行=情景，列=判定+理由 ── */
+.tbl{flex:1;min-height:0;display:flex;flex-direction:column}
+.tbl .hd{display:flex;gap:20px;padding-bottom:12px;border-bottom:1px solid var(--edge);
+  font-size:12.5px;letter-spacing:.1em;color:var(--muted)}
+.tbl .tr{flex:1;display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line)}
+.tbl .tr:last-child{border-bottom:none}
+.tbl .c1{width:46px;flex:none;font-size:15px;font-weight:700}
+.tbl .c2{width:270px;flex:none;font-size:16px;font-weight:600;line-height:1.4}
+.tbl .c3{width:96px;flex:none;font-size:13px;padding:5px 10px;border-radius:6px;text-align:center}
+.tbl .c3.ok{color:var(--data);background:color-mix(in srgb,var(--data) 12%,transparent)}
+.tbl .c3.no{color:var(--risk);background:color-mix(in srgb,var(--risk) 12%,transparent)}
+.tbl .c4{flex:1;font-size:14px;color:var(--muted);line-height:1.55}
+
+/* ── 结论条：全图最后一个元素，代替页脚 ── */
+.note{border-left:3px solid var(--primary);padding:4px 0 4px 20px;
+  font-size:19px;line-height:1.55;font-weight:500}
+.note.w{border-left-color:var(--warn)}
+.note.r{border-left-color:var(--risk)}
 .mono{font-family:"SF Mono",ui-monospace,Menlo,monospace}
 </style></head>
 <body><div class="page">
 
-  <div class="top"><span>REPO-NAME</span><span class="r">信息层 · 结构层</span></div>
-  <div class="rule"></div>
+  <div class="meta"><span>REPO-NAME</span><span class="r">图 1 / 3 · 结构层</span></div>
 
-  <div class="mid center">
-
-    <div class="kicker">可选 · 一句上下文</div>
-    <h1>主标题写成结论<br>不写「架构图」</h1>
-    <div class="sub">副标题一句话，交代坐标系：以什么为横轴看这件事</div>
-
-    <!-- ① 数字块（定位层用，其它层删掉） -->
-    <div class="nums">
-      <div class="num"><b>1,200</b><span>来源须可溯源的指标</span></div>
-      <div class="num"><b>3 层</b><span>指标二</span></div>
-      <div class="num"><b>0</b><span>指标三</span></div>
-    </div>
-
-    <!-- ② 分层 band（结构层用）
-         层间箭头请用内联 SVG 覆盖，不要用 CSS 边框模拟 -->
-    <div class="bands">
-      <div class="band">
-        <div class="tag">L0 · 外部调用</div>
-        <div class="chips"><span class="chip ext">业务应用</span><span class="chip ext">上游框架</span></div>
-        <div class="say">谁在调它</div>
-      </div>
-      <div class="band">
-        <div class="tag">L1 · 需自建</div>
-        <div class="chips"><span class="chip need">按缓存归属路由</span><span class="chip need">P/D 交接编排</span></div>
-        <div class="say">仓库没提供，你要补</div>
-      </div>
-      <div class="band">
-        <div class="tag">L2 · 本仓库</div>
-        <div class="chips"><span class="chip own">批调度 · 异步</span><span class="chip own">算子优化</span></div>
-        <div class="say">核心动作在这里</div>
-      </div>
-    </div>
-
-    <!-- ③ 图例：责任三色，放内容区下方，不要放角落 -->
-    <div style="display:flex;gap:22px;margin-top:26px;font-size:13px;color:var(--muted)">
-      <span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:color-mix(in srgb,var(--primary) 30%,transparent);border:1px solid var(--primary);margin-right:7px"></i>本仓库</span>
-      <span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;border:1px dashed var(--warn);margin-right:7px"></i>需自建</span>
-      <span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--neutral);border:1px solid var(--edge);margin-right:7px"></i>外部 / 硬件</span>
-    </div>
-
-    <!-- ④ 图注：一行结论，不是说明 -->
-    <div style="margin-top:40px">
-      <div class="note">一行结论：摘掉上面两层，剩下的就是什么。</div>
-    </div>
-
+  <div class="head">
+    <h1>主标题写成结论，一行写完</h1>
+    <div class="deck">导语交代这张图的坐标系：横着看是什么、纵着看是什么。</div>
   </div>
 
-  <div class="foot"><span class="mono">owner/repo</span><span class="mono">1 / 3</span></div>
+  <div class="stack">
+
+    <!-- ① 分层 band（结构层）· flex:1 自动填满 -->
+    <div class="bands">
+      <div class="band">
+        <div class="line">
+          <div class="tag">L0 · 外部调用</div>
+          <div class="chips"><span class="chip ext">业务应用</span><span class="chip ext">上游框架</span></div>
+          <div class="say">谁在调它</div>
+        </div>
+        <div class="sum">这一层不在仓库里，但缺了它这张图就不成立。</div>
+      </div>
+      <div class="band">
+        <div class="line">
+          <div class="tag">L1 · 需自建</div>
+          <div class="chips"><span class="chip need">按缓存归属路由</span><span class="chip need">P/D 交接编排</span></div>
+          <div class="say">仓库没提供，你要补</div>
+        </div>
+        <div class="sum">文档写了 not included 的部分，必须画出来，不能只写进风险表。</div>
+      </div>
+      <div class="band">
+        <div class="line">
+          <div class="tag">L2 · 本仓库</div>
+          <div class="chips"><span class="chip own">批调度 · 异步</span><span class="chip own">算子优化</span></div>
+          <div class="say">核心动作在这里</div>
+        </div>
+        <div class="sum">核心动作只占一层，其余层都是为它服务的。</div>
+      </div>
+      <div class="band">
+        <div class="line">
+          <div class="tag">L3 · 硬件门槛</div>
+          <div class="chips"><span class="chip ext">SM100</span><span class="chip ext">昇腾 950</span></div>
+          <div class="say">只跑这两类卡</div>
+        </div>
+        <div class="sum">硬件门槛写进图里，比写在正文里少一次误判。</div>
+      </div>
+    </div>
+
+    <!-- ② 图例：紧贴图形下方 -->
+    <div class="legend">
+      <span><i style="background:color-mix(in srgb,var(--primary) 30%,transparent);border:1px solid var(--primary)"></i>本仓库</span>
+      <span><i style="border:1px dashed var(--warn)"></i>需自建</span>
+      <span><i style="background:var(--neutral);border:1px solid var(--edge)"></i>外部 / 硬件</span>
+    </div>
+
+    <!-- ⑤ 结论条：压底 -->
+    <div class="note tail">一行结论：摘掉上面两层，剩下的就是什么。</div>
+
+  </div>
 </div></body></html>

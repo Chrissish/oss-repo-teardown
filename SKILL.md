@@ -6,7 +6,7 @@ description: 阅读并拆解开源技术仓库，按「初探 / 全貌 / 深度�
 description_zh: 面向开源仓库的分级解读引擎。先判项目形态（平台 / 库 / 工具 / 应用 / 算法复现 / 规范）再选架构图骨架，按文档可信度评级把产物分成初探、全貌、深度三档，由使用者选档而不是模型猜。每档交付三件互相约束的产物：Markdown 事实源、零依赖单文件 HTML、1200×1600 海报组，附带海报渲染脚本与两套版式模板。触发词：开源项目解读、仓库分析、架构拆解、技术选型、初探海报、写一份仓库分析提示词。
 description_en: A tiered reading engine for open-source repositories. Classifies project shape first (platform / library / CLI / app / paper reproduction / spec) to pick the right diagram skeleton, grades documentation credibility, then produces brief, overview, or deep-dive artifacts — the reader chooses the depth, never the model. Each tier ships three mutually constrained artifacts — a Markdown source of truth, a zero-dependency single-file HTML reader, and a 1200x1600 poster set, plus a poster render script and two layout templates. Use for repo analysis, architecture teardown, build-vs-adopt decisions, project briefs, or writing a constraint prompt for another model.
 category: development
-version: 1.0.0
+version: 1.1.0
 author: Chrissish
 tags:
   - repo-analysis
@@ -113,7 +113,9 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 
 顺序不可并行：**md（唯一事实源）→ html → 海报**。改一处，先改文档再同步下游。
 
-海报生产链：Python 生成 1200×1600 HTML → headless Chrome `--force-device-scale-factor=2` 截图 → 2400×3200 PNG。用 `scripts/render_poster.py` 一次完成渲染与尺寸校验，模板见 `assets/poster-3x4.html`。
+**进阶段 4 先做一件事：按用户选的档位加载对应 rules 文件**（`tier-brief.md` / `tier-overview.md` / `tier-deep.md`），只加载那一个。
+
+海报生产链：Python 生成 1200×1600 HTML → headless Chrome `--force-device-scale-factor=2` 截图 → 2400×3200 PNG。用 `scripts/render_poster.py` 一次完成渲染与尺寸校验，模板见 `assets/poster-3x4.html`。**排版前先按 `artifacts.md` 的高度预算把块高算平**，算不平就是内容不够。
 
 ## 三档速查
 
@@ -125,6 +127,7 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 | 图 | 1 张主图（+ 至多 1 张边界小图） | 3 张 | 3–5 张 |
 | 代码结构 | 完全不出现 | 不出现 | 模块级 + 入口文件 |
 | 交付 | `brief.md` `brief.html` `brief-poster.png` | `overview.md` `overview.html` `posters/` | `report.md` `index.html` `posters/` |
+| 规则文件 | `tier-brief.md` | `tier-overview.md` | `tier-deep.md` |
 
 三档各自独立成立，**档位内闭环**——初探产物不得引用深度档结论（「详见模块拆解」）。
 
@@ -139,21 +142,33 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 
 ## 按需加载
 
-| 文件 | 何时读 |
+**分两次加载。** 评级前只读常驻那份；用户选完档，再读对应的一档。这样中后段规则不会因为文件太长而被稀释。
+
+第一次（阶段 1 开始前）：
+
+| 文件 | 内容 |
 |---|---|
-| `references/playbook.md` | 阶段 1 开始前通读一次。完整规则：形态路由、三档内容边界、三套报告结构、读者成本控制、证据标注、文风、降级表、禁止事项、自检清单 |
-| `references/diagrams.md` | 画任何一张图之前。六套骨架的画法、五条图面语法、语义约定、配色 token、形态轮换 |
-| `references/artifacts.md` | 阶段 4 生成产物时。md / html / 海报三件的字段级规范、海报信息层分工、一致性铁律 |
+| `references/core.md` | 常驻核心：角色判据、任务输入、流程卡点、形态路由、取材评级、证据标注、文风、读者成本控制、图表通用规则、降级表、通用禁止与自检 |
+| `references/diagrams.md` | 画任何一张图之前读。六套骨架、五条图面语法、配色 token、SVG 手写要点、形态轮换清单 |
 | `assets/poster-3x4.html` | 做海报时复制为起点 |
 | `assets/page-reader.html` | 做全貌 / 深度 HTML 时复制为起点 |
 | `scripts/render_poster.py` | 海报需要导出 PNG 时调用 |
+
+第二次（阶段 4 开始前，按档位二选一）：
+
+| 用户选的档 | 加载 | 内容 |
+|---|---|---|
+| 初探 | `references/tier-brief.md` | 五问边界、主图要求、`brief.md` 结构、≤500 字预算、单张定位层海报、专项自检 |
+| 全貌 | `references/tier-overview.md` | 减法原则、保留/删除清单、`overview.md` 结构、1200–2000 字预算、三层海报分工、专项自检 |
+| 深度 | `references/tier-deep.md` | 九节结构、≤6000 字预算、四类证据全开、4–6 张海报分工、专项自检 |
+| 全部档位 | `references/artifacts.md` | 三件产物的一致性铁律、md/html 规范、海报版面规则与高度预算、返工原因 |
 
 ## 如果用户要的是一份「提示词」
 
 当用户要的是约束其他模型做仓库分析的提示词，而不是让你现在分析某个仓库：
 
-把 `references/playbook.md`、`references/diagrams.md`、`references/artifacts.md` 三份合起来交付，说明加载顺序（playbook 为核心常驻，另两份按需），并附一句：档位未指定时必须走评级卡卡点。三份文件用无主语的规定式写成，既是执行手册也是可直接投喂的规格。
+把 `references/` 下六份文件合起来交付：`core.md` 常驻，`tier-brief.md` / `tier-overview.md` / `tier-deep.md` 按档位加载，`diagrams.md` 作图时读，`artifacts.md` 落盘时读。说明这个加载顺序，并附一句：档位未指定时必须走评级卡卡点。六份文件用无主语的规定式写成，既是执行手册也是可直接投喂的规格。
 
 ## 降级
 
-环境不理想时按 `references/playbook.md` 的「执行环境与降级」表处理，**并显式声明**：无 Chrome 交 SVG 源文件并说明未导出 PNG；仓库超大（>2000 源文件）只扫顶层并在评级卡注明「未全量扫描」；私有仓评级封顶 B；读者非中文则标签用英文原文。降级说明写在产物开头，读者有权知道产出条件。
+环境不理想时按 `references/core.md` 的「执行环境与降级」表处理，**并显式声明**：无 Chrome 交 SVG 源文件并说明未导出 PNG；仓库超大（>2000 源文件）只扫顶层并在评级卡注明「未全量扫描」；私有仓评级封顶 B；读者非中文则标签用英文原文。降级说明写在产物开头，读者有权知道产出条件。
