@@ -3,10 +3,10 @@ name: oss-repo-teardown
 display_name: 开源项目解读分析
 display_name_en: Open-Source Project Teardown
 description: 阅读并拆解开源技术仓库，按「初探 / 全貌 / 深度」三档产出分析产物——Markdown 事实源、单文件 HTML 阅读页、3:4 海报组。当用户给出 GitHub 地址或本地仓库路径并要求分析项目、讲清架构、做技术选型判断、画架构图、做项目初探海报，或要求撰写一份约束其他模型做仓库分析的提示词时使用。关键词：开源仓库分析, 仓库拆解, 项目初探, 架构图, 技术选型报告, repo analysis, architecture teardown.
-description_zh: 面向开源仓库的分级解读引擎。先判项目形态（平台 / 库 / 工具 / 应用 / 算法复现 / 规范）再选架构图骨架，按文档可信度评级把产物分成初探、全貌、深度三档，由使用者选档而不是模型猜。每档交付三件互相约束的产物：Markdown 事实源、零依赖单文件 HTML、1200×1600 海报组，附带海报渲染脚本与两套版式模板。触发词：开源项目解读、仓库分析、架构拆解、技术选型、初探海报、写一份仓库分析提示词。
+description_zh: 面向开源仓库的分级解读引擎。先判项目形态（平台 / 库 / 工具 / 应用 / 算法复现 / 规范）再选架构图骨架，按文档可信度评级把产物分成初探、全貌、深度三档，由使用者选档而不是模型猜。每档交付三件互相约束的产物：Markdown 事实源、零依赖单文件 HTML、1080×1440 海报组，附带海报渲染脚本与两套版式模板。触发词：开源项目解读、仓库分析、架构拆解、技术选型、初探海报、写一份仓库分析提示词。
 description_en: A tiered reading engine for open-source repositories. Classifies project shape first (platform / library / CLI / app / paper reproduction / spec) to pick the right diagram skeleton, grades documentation credibility, then produces brief, overview, or deep-dive artifacts — the reader chooses the depth, never the model. Each tier ships three mutually constrained artifacts — a Markdown source of truth, a zero-dependency single-file HTML reader, and a 1200x1600 poster set, plus a poster render script and two layout templates. Use for repo analysis, architecture teardown, build-vs-adopt decisions, project briefs, or writing a constraint prompt for another model.
 category: development
-version: 1.2.0
+version: 1.3.0
 author: Chrissish
 tags:
   - repo-analysis
@@ -49,7 +49,7 @@ agent_created: true
 | 项 | 默认 | 可替换为 |
 |---|---|---|
 | 视觉体系 | 中性浅底 + GitHub Primer 语义色 | 品牌色，但须重新声明「颜色→语义」映射 |
-| 海报比例 | 3:4 · 1200×1600 | 16:9 / 1:1 / 9:16 |
+| 海报比例 | 3:4 · 1080×1440 | 16:9 / 1:1 / 9:16 |
 | 产物集合 | 报告 + HTML + 海报三件 | 只要报告 / 只要 HTML（仍先写 md） |
 | 仓库数量 | 单个 | 多个时主图改为**横向对比矩阵**（行=维度，列=仓库），不画两张独立架构图让读者自己比 |
 
@@ -115,7 +115,7 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 
 **进阶段 4 先做一件事：按用户选的档位加载对应 rules 文件**（`tier-brief.md` / `tier-overview.md` / `tier-deep.md`），只加载那一个。
 
-海报生产链：Python 生成 1080×1440 HTML → headless Chrome `--force-device-scale-factor=2` 截图 → 2400×3200 PNG。用 `scripts/render_poster.py` 一次完成渲染与尺寸校验，模板见 `assets/poster-3x4.html`。**字号按手机显示宽度倒推（正文 ≥ 46px），交付前把成品缩到 350px 读一遍**——细则见 `artifacts.md` 的字号硬约束。
+海报生产链：HTML 内联 SVG 生成 1080×1440 版面 → headless Chrome `--force-device-scale-factor=2` 截图 → 2160×2880 PNG。用 `scripts/render_poster.py` 一次完成渲染与尺寸校验，模板见 `assets/poster-3x4.html`（四层边界图骨架 + 卡片行组件）。**字体 28–60px、描边 ≥ 2px、图区 ≥ 55% 高度**，交付前缩到 350px 验两件事：标签读得出、细线还在。细则见 `artifacts.md`。
 
 ## 三档速查
 

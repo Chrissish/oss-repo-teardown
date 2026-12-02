@@ -4,176 +4,232 @@
 <meta charset="utf-8">
 <title>封面模板</title>
 <!--
-  自媒体 3:4 版面 · 1080×1440 · 导出 2160×2880
+  自媒体 3:4 技术图 · 1080×1440 · 导出 2160×2880
 
-  为什么是 1080 宽：读者在公众号 / 小红书里看到的宽度只有 350px 左右，
-  1080px 的图会被压到 0.324 倍。所以字号必须按「压完之后多大」倒推，
-  不能按画布上好不好看定。
+  这张模板要同时避开两个坑，两边的教训都是实打实返工来的：
+    坑 A 字太小：按 1200px 画布设计，正文 14px，缩到手机 350px 只剩 5.8px。
+    坑 B 字太大又没结构：把字放大到 88/104px 之后，页面变成大字报，
+           边框全去掉，读者看不出这是技术内容。
 
-  字号表（画布上 / 占宽 / 手机上显示）：
-    主标题   88px   8.1%  ≈28pt   1–2 行，≤16 字
-    大数字  104px   9.6%  ≈34pt   每张最多 3 个
-    导语     52px   4.8%  ≈17pt   一行，≤18 字
-    小节主词 54–62px       ≈18–20pt  每块一行，≤10 字
-    正文说明 44–48px       ≈14–15pt  每块一行，≤16 字
-    标签编号 38–42px       ≈12–13pt
-    绝对下限 34px          ≈11pt    仅图号，不承载信息
+  真正的解法是「图形承重」——结构由方框、分层底色、连线、等宽编号表达，
+  文字只做标注。所以字号回到中等，而结构线加粗。
+
+  ── 字号（画布上 / 缩到 350px 后）──
+    标题      60px   ≈19pt   1–2 行，≤16 字
+    导语      36px   ≈12pt   一行，≤18 字
+    图内层名  33px   ≈11pt
+    图内标签  33px   ≈11pt   芯片内 2–6 字
+    图内注释  28px   ≈9pt    只放一句话，不放第二句
+    结论条    36px   ≈12pt   ≤20 字，必须一行
+    等宽编号  27–29px        靠位置识别，不靠读
+
+  ── 描边（缩到 350px 后剩下的粗细）──
+    ★ 一律 ≥ 2px。2px 缩完剩 0.65px 刚好可见；1px 会消失成灰雾，
+      这是「技术感没了」最常见的真实原因。
+    容器框 2px / 芯片 2px / 连接线 2px / 责任色条 7–11px
+
+  ── 技术感的四个来源（缺一个就像 PPT）──
+    ① 分层容器框：每层一个带色描边的框，虚线=不在仓库里
+    ② 责任色：本次提供(蓝) / 需自建(琥珀) / 外部(灰)，全图一致
+    ③ 连接线：带方向与文字标签，双箭头禁止
+    ④ 等宽字体：编号、仓库名、路径用 SF Mono / Menlo
+
+  ── 图形占比 ──
+    图区高度 ≥ 全图 55%。文字量 > 图形时，就不是技术图，是分点文案。
 
   用法：
     1. 复制为 posters/src/01-position.html
-    2. 改 title、meta 行（仓库 · 图号 · 信息层）、标题、导语
-    3. 从三种组件里选一种填主体（同组相邻两张不得同一种）
+    2. 改 meta、标题、导语
+    3. 改 SVG 四层内容（层数按项目形态增减，见 diagrams.md 的骨架表）
     4. render_poster.py src/01-position.html posters/01-position.png
-    5. 缩到 350px 看一遍，有字读不清就回去减内容
-
-  三种组件：
-    .facts     3–4 行：大数字 + 主词／下一行说明 —— 定位层
-    .steps     4–5 行：编号 + 主词／下一行说明 + 状态标 —— 结构 / 流程 / 状态层
-    .verdicts  4–5 行：✓ ~ ✗ + 情景／下一行理由 —— 边界层
-
-  三条禁令：
-    · 不要三列表格（每列只剩 300px，字必然掉到 30px 以下）
-    · 不要页脚栏、页码、封面式大标题 + 居中构图
-    · 不要靠加大间距填高度；算不平就是内容不够，加行
+    5. 缩到 350px 看：标签读得出吗？细线还在吗？
 -->
 <style>
 :root{
   --bg:#FFFFFF; --card:#F7F8FA; --fg:#1F2328; --muted:#57606A;
-  --edge:#D0D7DE; --line:#EAEEF2;
+  --edge:#D0D7DE; --line:#E4E8EC;
   --primary:#2F6FEB; --data:#1A7F37; --warn:#BF8700; --risk:#CF222E;
+  --own-fill:#F2F6FE; --need-fill:#FEF8E9; --ext-fill:#F2F4F6;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1440px;overflow:hidden}
 body{
   background:var(--bg);color:var(--fg);
   font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
-  padding:64px 72px 56px;display:flex;flex-direction:column;
+  padding:56px 66px 48px;display:flex;flex-direction:column;
   -webkit-font-smoothing:antialiased;
 }
 
-/* 元信息行：唯一一条细线，代替页眉 */
+/* 元信息：仓库名用等宽，坐标感从这里开始 */
 .meta{display:flex;justify-content:space-between;align-items:baseline;
-  font-size:32px;letter-spacing:.06em;color:var(--muted);
-  padding-bottom:22px;border-bottom:1px solid var(--line)}
+  font-size:28px;letter-spacing:.04em;color:var(--muted);
+  padding-bottom:16px;border-bottom:2px solid var(--edge)}
+.meta .id{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:27px}
 
-h1{font-size:88px;line-height:1.16;font-weight:700;letter-spacing:-.01em;margin-top:44px}
+h1{font-size:60px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin-top:30px}
 h1 em{font-style:normal;color:var(--primary)}
-.lead{font-size:52px;line-height:1.5;color:var(--muted);margin-top:28px}
+.lead{font-size:36px;line-height:1.45;color:var(--muted);margin-top:14px}
 
-.body{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:52px}
+/* 图区：吃掉剩余高度，SVG 自适应 */
+.figure{flex:1;min-height:0;margin-top:26px;display:flex;align-items:center}
+.figure svg{width:100%;height:100%;display:block}
 
-/* ── ① 数字行：定位层 ── */
-.facts{flex:1;display:flex;flex-direction:column}
-.fact{flex:1;display:flex;align-items:center;border-bottom:1px solid var(--line)}
-.fact:last-child{border-bottom:none}
-.fact .t{flex:1}
-/* 数字与短语用 flex 基线对齐；inline + vertical-align 会破坏行盒 */
-.fact .t b{display:flex;align-items:baseline;gap:20px;font-size:54px;font-weight:600;line-height:1.3}
-.fact .num{font-size:104px;font-weight:700;font-style:normal;line-height:1;
-  letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.fact .num.hi{color:var(--primary)}
-.fact .t span{display:block;font-size:44px;color:var(--muted);line-height:1.4;margin-top:10px}
+/* 图例 */
+.legend{display:flex;gap:26px;align-items:center;font-size:30px;color:var(--muted);
+  margin-top:16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:32px;height:20px;border-radius:4px;margin-right:10px;
+  vertical-align:-3px}
+.legend .k1{background:var(--own-fill);border:2px solid var(--primary)}
+.legend .k2{background:var(--need-fill);border:2px dashed var(--warn)}
+.legend .k3{background:var(--ext-fill);border:2px solid #AEB7C2}
 
-/* ── ② 段落条：结构 / 流程 / 状态层 ── */
-.steps{flex:1;display:flex;flex-direction:column}
-.step{flex:1;display:flex;align-items:flex-start;gap:32px;
-  border-bottom:1px solid var(--line);padding-top:26px}
-.step:last-child{border-bottom:none}
-.step .n{width:64px;flex:none;font-size:42px;line-height:1.25;color:var(--muted);
-  font-variant-numeric:tabular-nums}
-.step .t{flex:1;min-width:0}
-.step .t b{display:block;font-size:62px;font-weight:600;line-height:1.25}
-.step .t span{display:block;font-size:44px;color:var(--muted);line-height:1.4;margin-top:10px}
-.step .tag{align-self:center;flex:none;font-size:36px;padding:10px 22px;border-radius:40px;
-  border:1.5px solid var(--edge);color:var(--muted)}
-.step .tag.hot{border-color:var(--warn);color:var(--warn);background:rgba(191,135,0,.08)}
-
-/* ── ③ 判定行：边界层 ── */
-.verdicts{flex:1;display:flex;flex-direction:column}
-.vd{flex:1;display:flex;align-items:center;gap:36px;border-bottom:1px solid var(--line)}
-.vd:last-child{border-bottom:none}
-.vd .ic{width:80px;height:80px;flex:none;border-radius:16px;display:flex;
-  align-items:center;justify-content:center;font-size:48px;font-weight:700}
-.vd .ic.y{color:var(--data);background:rgba(26,127,55,.10)}
-.vd .ic.m{color:var(--warn);background:rgba(191,135,0,.12);font-size:58px}
-.vd .ic.n{color:var(--risk);background:rgba(207,34,46,.10)}
-.vd .t{flex:1;min-width:0}
-.vd .t b{display:block;font-size:54px;font-weight:600;line-height:1.25}
-.vd .t span{display:block;font-size:42px;color:var(--muted);line-height:1.4;margin-top:8px}
-
-/* ── 结论条：全图最后一件，代替页脚。≤20 字，必须一行 ── */
-.gate{margin-top:52px;border-left:8px solid var(--primary);padding:6px 0 6px 26px;
-  font-size:48px;line-height:1.45;font-weight:500}
+/* 结论条：≤20 字，必须一行 */
+.gate{margin-top:24px;border-left:7px solid var(--primary);padding:4px 0 4px 22px;
+  font-size:36px;line-height:1.45;font-weight:500}
 .gate.warn{border-left-color:var(--warn)}
 .gate.risk{border-left-color:var(--risk)}
 
-/* ── 深色底改用这组 token（连线亮度须高于描边） ──
+/* ── 备用：不适合画图的判定类信息，用卡片行。删掉 .figure 再换成这个 ── */
+.rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;margin-top:26px}
+.row{flex:1;display:flex;align-items:center;gap:22px;position:relative;
+  background:var(--card);border:2px solid var(--edge);border-radius:12px;
+  padding:0 26px 0 34px;overflow:hidden}
+.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px}
+.row.y::before{background:var(--data)}
+.row.m::before{background:var(--warn)}
+.row.n::before{background:var(--risk)}
+.row .k{flex:none;font-size:39px;font-weight:650;line-height:1.2}
+.row .v{flex:none;font-size:32px;font-weight:600;padding:6px 16px;border-radius:8px;border:2px solid}
+.row.y .v{color:var(--data);border-color:var(--data);background:#EAF6ED}
+.row.m .v{color:var(--warn);border-color:var(--warn);background:#FBF1DC}
+.row.n .v{color:var(--risk);border-color:var(--risk);background:#FCECEE}
+.row .d{flex:1;font-size:32px;color:var(--muted);line-height:1.35;text-align:right}
+
+/* ── 深色底换这组 token（连线亮度须高于描边） ──
 :root{--bg:#0D1117;--card:#161B22;--fg:#E6EDF3;--muted:#8B949E;
-      --edge:#30363D;--line:#21262D;--primary:#4C8DFF}
+      --edge:#30363D;--line:#21262D;--primary:#4C8DFF;
+      --own-fill:#101C2E;--need-fill:#241C0C;--ext-fill:#161B22}
 */
 </style>
 </head>
 <body>
 
   <div class="meta">
-    <span>REPO-NAME</span>
+    <span class="id">REPO-NAME</span>
     <span>定位 · 1 / 3</span>
   </div>
 
-  <h1>一句话结论<br>这里可以折成<em>两行</em></h1>
+  <h1>一句话结论<br>这里折<em>两行</em></h1>
 
   <p class="lead">一句补充，说清它替代了什么</p>
 
-  <div class="body">
-    <!-- ① 定位层：3 个数字，每个配一句解释 -->
-    <div class="facts">
-      <div class="fact">
-        <div class="t">
-          <b><em class="num hi">8</em><span>层职责</span></b>
-          <span>每层只做一件事，边界写在文档里</span>
-        </div>
-      </div>
-      <div class="fact">
-        <div class="t">
-          <b><em class="num">3</em><span>个独立进程</span></b>
-          <span>崩一个不带走另外两个</span>
-        </div>
-      </div>
-      <div class="fact">
-        <div class="t">
-          <b><em class="num">0</em><span>个外部服务</span></b>
-          <span>没有云侧依赖，装完就能跑</span>
-        </div>
-      </div>
-    </div>
+  <div class="figure">
+  <svg viewBox="0 0 948 894" xmlns="http://www.w3.org/2000/svg"
+       font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5"
+              markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8B939C"/>
+      </marker>
+      <style>
+        .lay{stroke-width:2}
+        .chip{stroke-width:2}
+        .lt{font-size:26px;font-family:'SF Mono',Menlo,monospace;fill:#8B939C;letter-spacing:.06em}
+        .ln{font-size:33px;font-weight:600;fill:#1F2328}
+        .ct{font-size:33px;fill:#1F2328}
+        .cd{font-size:28px;fill:#8B939C}
+        .al{font-size:27px;fill:#6B747E}
+        .flow{stroke:#B7BFC9;stroke-width:2;fill:none}
+      </style>
+    </defs>
 
-    <!-- ② 结构层换成这个（删掉上面的 .facts 整块）
-    <div class="steps">
-      <div class="step">
-        <div class="n">01</div>
-        <div class="t"><b>接入</b><span>收请求，做鉴权与限流</span></div>
-        <div class="tag">轻量</div>
-      </div>
-      <div class="step">
-        <div class="n">02</div>
-        <div class="t"><b>调度</b><span>按队列分发，串行执行</span></div>
-        <div class="tag hot">瓶颈</div>
-      </div>
-    </div>
-    -->
+    <!-- ── L0 外部调用：灰虚线。不在仓库里，但缺了图不成立 ── -->
+    <rect x="1" y="1" width="946" height="138" rx="12" fill="#F7F8F9"
+          stroke="#AEB7C2" stroke-dasharray="10 7" class="lay"/>
+    <text class="lt" x="24" y="58">L0</text>
+    <text class="ln" x="24" y="96">外部调用</text>
+    <g class="ct">
+      <rect class="chip" x="170" y="40" width="236" height="58" rx="8" fill="#fff" stroke="#C9D0D8"/>
+      <text x="288" y="78" text-anchor="middle">调用方甲</text>
+      <rect class="chip" x="427" y="40" width="236" height="58" rx="8" fill="#fff" stroke="#C9D0D8"/>
+      <text x="545" y="78" text-anchor="middle">调用方乙</text>
+      <rect class="chip" x="684" y="40" width="236" height="58" rx="8" fill="#fff" stroke="#C9D0D8"/>
+      <text x="802" y="78" text-anchor="middle">调用方丙</text>
+    </g>
 
-    <!-- ③ 边界层换成这个
-    <div class="verdicts">
-      <div class="vd">
-        <div class="ic y">✓</div>
-        <div class="t"><b>什么情况最合适</b><span>一句理由</span></div>
-      </div>
-      <div class="vd">
-        <div class="ic n">✗</div>
-        <div class="t"><b>什么情况别用</b><span>一句理由</span></div>
-      </div>
-    </div>
-    -->
+    <line class="flow" x1="300" y1="142" x2="300" y2="176" marker-end="url(#ar)"/>
+    <text class="al" x="316" y="168">箭头必须有标签</text>
+
+    <!-- ── L1 需自建：琥珀虚线 + 一句话说清缺什么 ── -->
+    <rect x="1" y="184" width="946" height="198" rx="12" fill="#FEF8E9"
+          stroke="#BF8700" stroke-dasharray="10 7" class="lay"/>
+    <text class="lt" x="24" y="240" fill="#BF8700">L1</text>
+    <text class="ln" x="24" y="278">需自建</text>
+    <g class="ct">
+      <rect class="chip" x="170" y="216" width="236" height="58" rx="8" fill="#fff" stroke="#BF8700"/>
+      <text x="288" y="254" text-anchor="middle">缺件一</text>
+      <rect class="chip" x="427" y="216" width="236" height="58" rx="8" fill="#fff" stroke="#BF8700"/>
+      <text x="545" y="254" text-anchor="middle">缺件二</text>
+      <rect class="chip" x="684" y="216" width="236" height="58" rx="8" fill="#fff" stroke="#BF8700"/>
+      <text x="802" y="254" text-anchor="middle">缺件三</text>
+    </g>
+    <line x1="170" y1="300" x2="920" y2="300" stroke="#E4D3AC" stroke-width="2" stroke-dasharray="6 5"/>
+    <!-- 这行别超过 14 字，28px × 14 ≈ 392，再多就压到框边 -->
+    <text class="cd" x="170" y="342" fill="#A5791A">一句话说清缺什么，别超过十四字</text>
+
+    <line class="flow" x1="300" y1="384" x2="300" y2="418" marker-end="url(#ar)"/>
+    <text class="al" x="316" y="410">下发任务</text>
+
+    <!-- ── L2 本仓库：蓝实线，内部可再分子层 ── -->
+    <rect x="1" y="426" width="946" height="272" rx="12" fill="#F2F6FE"
+          stroke="#2F6FEB" class="lay"/>
+    <text class="lt" x="24" y="470" fill="#2F6FEB">L2</text>
+    <text class="ln" x="24" y="508">本仓库</text>
+    <g class="ct">
+      <rect class="chip" x="170" y="448" width="236" height="58" rx="8" fill="#fff" stroke="#9BB8F0"/>
+      <text x="288" y="486" text-anchor="middle">模块一</text>
+      <rect class="chip" x="427" y="448" width="236" height="58" rx="8" fill="#fff" stroke="#9BB8F0"/>
+      <text x="545" y="486" text-anchor="middle">模块二</text>
+      <rect class="chip" x="684" y="448" width="236" height="58" rx="8" fill="#fff" stroke="#9BB8F0"/>
+      <text x="802" y="486" text-anchor="middle">模块三</text>
+    </g>
+    <line x1="170" y1="532" x2="920" y2="532" stroke="#C4D6F7" stroke-width="2" stroke-dasharray="6 5"/>
+    <text class="cd" x="170" y="562" fill="#4E6C9E">子层名 · 一句话说清这一子层干什么</text>
+    <g class="ct">
+      <rect class="chip" x="170" y="578" width="170" height="58" rx="8" fill="#fff" stroke="#2F6FEB"/>
+      <text x="255" y="616" text-anchor="middle">子模块一</text>
+      <rect class="chip" x="355" y="578" width="170" height="58" rx="8" fill="#fff" stroke="#2F6FEB"/>
+      <text x="440" y="616" text-anchor="middle">子模块二</text>
+      <rect class="chip" x="540" y="578" width="170" height="58" rx="8" fill="#fff" stroke="#2F6FEB"/>
+      <text x="625" y="616" text-anchor="middle">子模块三</text>
+      <rect class="chip" x="725" y="578" width="195" height="58" rx="8" fill="#fff" stroke="#2F6FEB"/>
+      <text x="822" y="616" text-anchor="middle">子模块四</text>
+    </g>
+    <text class="cd" x="170" y="672" fill="#4E6C9E">这一行补充代价或取舍，一句话</text>
+
+    <line class="flow" x1="300" y1="698" x2="300" y2="734" marker-end="url(#ar)"/>
+    <text class="al" x="316" y="726">加载 / 调用</text>
+
+    <!-- ── L3 基础设施：灰实线。硬件门槛写进图里，比写在正文少一次误判 ── -->
+    <rect x="1" y="742" width="946" height="150" rx="12" fill="#F2F4F6"
+          stroke="#AEB7C2" class="lay"/>
+    <text class="lt" x="24" y="796">L3</text>
+    <text class="ln" x="24" y="834">硬件</text>
+    <g class="ct">
+      <rect class="chip" x="170" y="782" width="236" height="58" rx="8" fill="#fff" stroke="#C9D0D8"/>
+      <text x="288" y="820" text-anchor="middle">基础设施一</text>
+      <rect class="chip" x="427" y="782" width="236" height="58" rx="8" fill="#fff" stroke="#C9D0D8"/>
+      <text x="545" y="820" text-anchor="middle">基础设施二</text>
+      <rect class="chip" x="684" y="782" width="236" height="58" rx="8" fill="#fff" stroke="#C9D0D8"/>
+      <text x="802" y="820" text-anchor="middle">基础设施三</text>
+    </g>
+  </svg>
+  </div>
+
+  <div class="legend">
+    <span><i class="k1"></i>本次提供</span>
+    <span><i class="k2"></i>需自行补齐</span>
+    <span><i class="k3"></i>外部与硬件</span>
   </div>
 
   <div class="gate">一句结论，二十字以内，必须排成一行</div>
