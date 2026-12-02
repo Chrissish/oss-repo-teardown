@@ -6,7 +6,7 @@ description: 阅读并拆解开源技术仓库，按「初探 / 全貌 / 深度�
 description_zh: 面向开源仓库的分级解读引擎。先判项目形态（平台 / 库 / 工具 / 应用 / 算法复现 / 规范）再选架构图骨架，按文档可信度评级把产物分成初探、全貌、深度三档，由使用者选档而不是模型猜。每档交付三件互相约束的产物：Markdown 事实源、零依赖单文件 HTML、1080×1440 海报组，附带海报渲染脚本与两套版式模板。触发词：开源项目解读、仓库分析、架构拆解、技术选型、初探海报、写一份仓库分析提示词。
 description_en: A tiered reading engine for open-source repositories. Classifies project shape first (platform / library / CLI / app / paper reproduction / spec) to pick the right diagram skeleton, grades documentation credibility, then produces brief, overview, or deep-dive artifacts — the reader chooses the depth, never the model. Each tier ships three mutually constrained artifacts — a Markdown source of truth, a zero-dependency single-file HTML reader, and a 1080x1440 3:4 poster set, plus a poster render script and two layout templates. Use for repo analysis, architecture teardown, build-vs-adopt decisions, project briefs, or writing a constraint prompt for another model.
 category: development
-version: 1.6.0
+version: 1.7.0
 author: Chrissish
 tags:
   - repo-analysis
@@ -116,7 +116,7 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 
 **进阶段 4 先做一件事：按用户选的档位加载对应的 rules 文件**——`tier-brief.md` / `tier-overview.md` / `tier-deep.md` 三选一，不要多读；`artifacts.md` 任何档位都要读。
 
-海报生产链：HTML 内联 SVG 生成 1080×1440 版面 → headless Chrome `--force-device-scale-factor=2` 截图 → 2160×2880 PNG。用 `scripts/render_poster.py` 一次完成渲染与尺寸校验，模板见 `assets/poster-3x4.html`（四层边界图骨架 + 卡片行组件）。**字体 28–60px、描边 ≥ 2px、图区占内容区高度 ≥ 55%、底色用主题 `--bg`（与芯片色 `--n0` 分开，浅色 Y 落在 0.70–0.88，不用纯白）、配色只用两个色相（中性 + 主色 + 强调，红绿不进画面）、彩度压到 S 30–48%**。内置五套主题各带深浅（`assets/themes.css`，换 `data-theme` 即可，版式一根不动）。**一组图 = 一套主题 + 一个模式，深浅不可混用**——深色是另一套光，不是「浅色的重音版」；要出深色就整套出、另存一组。交付前缩到 350px 验三件事：标签读得出、细线还在、数字对得上。细则见 `artifacts.md` 与 `diagrams.md` 的配色章。
+海报生产链：HTML 内联 SVG 生成 1080×1440 版面 → headless Chrome `--force-device-scale-factor=2` 截图 → 2160×2880 PNG。用 `scripts/render_poster.py` 一次完成渲染与尺寸校验，模板见 `assets/poster-3x4.html`（四层边界图骨架 + 卡片行组件）。**字号五档 26/28/32/34/60、描边 ≥ 2px、图区占全图 ≥ 55%、底色用主题 `--bg`（与芯片色 `--n0` 分开，浅色 Y 落在 0.70–0.88，不用纯白）、配色只用两个色相（中性 + 主色 + 强调，红绿不进画面）、彩度压到 S 30–48%**。**字体三分工：标题宋体、其余黑体、编号等宽；字重只到 600（苹方没有 Bold，700 是浏览器伪造的），图内不换族。** 内置五套主题各带深浅（`assets/themes.css`，换 `data-theme` 即可，版式一根不动）。**一组图 = 一套主题 + 一个模式，深浅不可混用**——深色是另一套光，不是「浅色的重音版」；要出深色就整套出、另存一组。交付前缩到 350px 验三件事：标签读得出、细线还在、数字对得上。细则见 `artifacts.md` 与 `diagrams.md` 的配色章与字体章。
 
 ## 三档速查
 

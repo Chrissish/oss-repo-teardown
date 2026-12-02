@@ -135,3 +135,22 @@ html[data-theme="e-dark"]{
   --b900:#84C7CF; --b700:#4FA5AF; --b300:#2D555A; --b100:#0E1F22;
   --a800:#D8B88A; --a600:#B98D4C; --a300:#523E22; --a100:#211A0B;
 }
+
+/* ═══ 字体：三个声部，与主题无关 ═════════════════════════════
+   换主题不动这里。背景色变了字体不该变，否则同一套主题在不同
+   产物里会长得不一样。
+
+   display 宋体 —— 只给图外的结论位：大标题、结论条、阅读页 h1/h2。
+            横细竖粗的笔画自带软度，压过饱和的底色配黑体大标题会发硬。
+   text    黑体 —— 其余全部，含图内所有文字。图内不换族。
+   mono    等宽 —— 只给纯拉丁与数字：编号、仓库名、代码。
+            中文没有等宽字形，会回落到黑体，不要用 mono 排中文。
+
+   字重只到 600。苹方没有 Bold，700 是浏览器合成的：笔画黏连、
+   字面发黑，越大越像标题党。body 上加 font-synthesis:none 拦住它。
+   ═════════════════════════════════════════════════════════════ */
+:root{
+  --font-display:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",serif;
+  --font-text:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  --font-mono:"SF Mono",Menlo,Consolas,monospace;
+}

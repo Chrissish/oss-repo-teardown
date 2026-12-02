@@ -18,6 +18,9 @@
   --bg:#F2F2F5; --panel:#FCFCFD; --ink:#18191C; --muted:#68696E;
   --line:#B3B5BA; --c-primary:#4D628B; --c-data:#4D628B; --c-warn:#795E39;
   --c-risk:#8B8C91; --c-neutral:#E7E7EB; --code:#EBEBEF;
+  --font-display:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",serif;
+  --font-text:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  --font-mono:"SF Mono",ui-monospace,Menlo,monospace;
 }
 [data-theme="dark"]{
   --bg:#15161A; --panel:#212226; --ink:#EBEBEF; --muted:#B1B2B8;
@@ -26,8 +29,8 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.75;
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+body{background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.78;
+  font-family:var(--font-text);letter-spacing:.01em;font-synthesis:none;
   -webkit-font-smoothing:antialiased}
 
 /* 阅读进度 */
@@ -37,10 +40,11 @@ body{background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.75;
 .shell{display:grid;grid-template-columns:224px minmax(0,1fr);max-width:1080px;margin:0 auto;gap:52px;padding:0 40px}
 aside{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:64px 0 40px;
   border-right:1px solid var(--line)}
-aside .repo{font-size:13px;letter-spacing:.14em;color:var(--muted);margin-bottom:6px}
-aside .tier{font-size:12px;color:var(--muted);margin-bottom:28px}
+aside .repo{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
+aside .tier{font-size:12px;letter-spacing:.04em;color:var(--muted);margin-bottom:28px}
 aside nav a{display:flex;gap:10px;padding:7px 14px 7px 0;color:var(--muted);text-decoration:none;
-  font-size:14px;line-height:1.5;border-left:2px solid transparent;padding-left:12px;transition:.15s}
+  font-size:13.5px;line-height:1.5;letter-spacing:.02em;border-left:2px solid transparent;border-bottom:none;
+  padding-left:12px;transition:.15s}
 aside nav a:hover{color:var(--ink)}
 aside nav a.on{color:var(--c-primary);border-left-color:var(--c-primary);font-weight:500}
 aside .toggle{margin-top:32px;font-size:13px;color:var(--muted);background:none;border:1px solid var(--line);
@@ -48,28 +52,33 @@ aside .toggle{margin-top:32px;font-size:13px;color:var(--muted);background:none;
 aside .toggle:hover{color:var(--ink);border-color:var(--muted)}
 main{padding:64px 0 120px;max-width:724px;margin:0 auto}
 
-/* 标题与结论条 */
-h1{font-size:34px;line-height:1.3;letter-spacing:-.015em;font-weight:600}
-.standfirst{font-size:17px;color:var(--muted);margin-top:14px;line-height:1.7}
-.meta{font-size:13px;color:var(--muted);margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-h2{font-size:24px;margin:56px 0 0;font-weight:600;letter-spacing:-.01em;scroll-margin-top:24px}
-h2 .mark{font-size:11px;font-weight:500;letter-spacing:.08em;padding:3px 7px;border-radius:4px;
-  vertical-align:3px;margin-left:10px;border:1px solid var(--line);color:var(--muted)}
-h3{font-size:17.5px;margin:30px 0 0;font-weight:600}
+/* 标题与结论条：标题走宋体（--font-display），正文与三级标题走黑体。
+   宋体只出现在「章」这一级，越往下越回到黑体 —— 这是全页唯一的字体对比。 */
+h1{font-family:var(--font-display);font-size:40px;line-height:1.32;letter-spacing:.01em;
+  font-weight:400;text-wrap:balance}
+.standfirst{font-size:18.5px;color:var(--muted);margin-top:16px;line-height:1.68;font-weight:300}
+.meta{font-size:12px;letter-spacing:.03em;color:var(--muted);font-variant-numeric:tabular-nums;
+  margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+h2{font-family:var(--font-display);font-size:26px;margin:56px 0 0;font-weight:400;
+  letter-spacing:0;line-height:1.42;scroll-margin-top:24px}
+h2 .mark{font-size:10.5px;font-weight:500;letter-spacing:.08em;
+  padding:2px 7px;border-radius:4px;vertical-align:4px;margin-left:10px;border:1px solid var(--line);color:var(--muted)}
+h3{font-size:19.5px;margin:32px 0 0;font-weight:600;line-height:1.55}
+/* 判断句：与海报结论条同一个声部 */
 .lead{border-left:3px solid var(--c-primary);padding:2px 0 2px 16px;margin:14px 0 22px;
-  font-size:16.5px;font-weight:500;line-height:1.7}
+  font-family:var(--font-display);font-size:18px;font-weight:400;line-height:1.72;letter-spacing:.005em}
 p{margin:14px 0;color:var(--ink)}
 ul,ol{margin:14px 0 14px 22px}
 li{margin:6px 0}
 a{color:var(--c-primary);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--c-primary) 30%,transparent)}
-code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code);
+code{font-family:var(--font-mono);font-size:.88em;background:var(--code);
   padding:1.5px 5px;border-radius:4px}
 strong{font-weight:600}
 
 /* 表格：正文的组织形式优先级是 图 > 表 > 列表 > 段落 */
-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+th{font-size:11.5px;letter-spacing:.08em;color:var(--muted);font-weight:500}
 td.num{font-variant-numeric:tabular-nums}
 
 /* 折叠：渐进披露，默认收起次要内容 */
@@ -90,7 +99,7 @@ details.fold .body{padding:2px 18px 18px;font-size:15px;color:var(--muted)}
 /* 图容器：图下必须跟 2–4 行解释 */
 figure{margin:26px 0;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 figure svg{display:block;width:100%;height:auto}
-figcaption{font-size:13.5px;color:var(--muted);line-height:1.7;margin-top:18px;
+figcaption{font-size:13px;color:var(--muted);line-height:1.7;margin-top:18px;letter-spacing:.01em;
   padding-top:14px;border-top:1px solid var(--line)}
 
 /* 风险 / 边界提示 */
@@ -102,12 +111,15 @@ figcaption{font-size:13.5px;color:var(--muted);line-height:1.7;margin-top:18px;
 /* 移动端：侧栏变顶部横向目录 */
 @media(max-width:860px){
   .shell{grid-template-columns:1fr;gap:0;padding:0 22px}
+  /* 横向目录的 nowrap 会把网格列顶宽，正文跟着溢出视口；min-width:0 才收得回来 */
+  aside,main{min-width:0}
   aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:32px 0 0}
   aside nav{display:flex;gap:18px;overflow-x:auto;padding-bottom:12px}
   aside nav a{border-left:none;border-bottom:2px solid transparent;padding:6px 0;white-space:nowrap}
   aside nav a.on{border-left:none;border-bottom-color:var(--c-primary)}
   main{padding:36px 0 80px;max-width:none}
-  h1{font-size:27px}
+  h1{font-size:32px}
+  h2{font-size:23px}
 }
 </style></head>
 <body>
