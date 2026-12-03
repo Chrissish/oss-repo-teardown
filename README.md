@@ -1,10 +1,10 @@
 # 开源项目解读分析
 
-**给一个仓库地址，交付一套你能直接用的产物：报告、网页、海报。**
+**给一个仓库地址，交付一套你能直接用的产物：报告、介绍、网页、海报。**
 
 不是再写一份 README 摘要。它解决的是另一件事——**判断该谁读、该读多少、该看哪张图**。
 
-[English](#english) · [安装](#安装) · [用法](#用法) · [产物](#产物长什么样) · [设计原则](#四条设计原则)
+[English](#english) · [安装](#安装) · [用法](#用法) · [产物](#产物长什么样) · [设计原则](#五条设计原则)
 
 ---
 
@@ -27,12 +27,13 @@
 
 流程强制在评级后停一次：先给「评级卡 + 三档菜单 + 建议」，等你选完再动手。避免你只想要一张图，模型却已经付了全貌的成本。
 
-## 四条设计原则
+## 五条设计原则
 
 1. **先判形态，再选骨架。** 库、CLI、平台、论文复现不该用同一张图。六类形态对应六套骨架（四层系统边界 / 调用栈三明治 / 输入-阶段-输出 / 用户路径 / 方法流水线 / 角色-消息-状态机）。
 2. **档位由读者选。** 模型只负责评级和建议。
 3. **结论用面积表达，不用小字表达。** 按形态该有但仓库没提供的层，必须画在图上——虚线、灰填充、标注「你要自己补」。负空间是信息。
-4. **三件产物信息降序。** 海报 ⊆ 网页 ⊆ 文档。海报里出现文档没有的事实，即为虚构。
+4. **四件产物信息只向下流。** 海报 ⊆ 网页 ⊆ 文档，项目介绍 ⊆ 文档。任一件出现文档没有的事实，即为虚构。
+5. **文字先禁句式，再谈文风。** 对偶句、含糊指代、抽象主语一律删。四件产物的中文同源同指称，海报上的字单独再过一遍——字越少，毛病越显眼。
 
 ## 安装
 
@@ -57,7 +58,7 @@ git clone https://github.com/Chrissish/oss-repo-teardown.git \
 | `references/tier-overview.md` | 全貌档：减法原则、保留/删除清单、3 图 3 海报分工 | 选了全貌才读 |
 | `references/tier-deep.md` | 深度档：九节结构、四类证据全开、4–6 张海报分工 | 选了深度才读 |
 | `references/diagrams.md` | 六套骨架画法、五条图面语法、配色 token、SVG 手写要点 | 画图前 |
-| `references/artifacts.md` | md / html / 海报规范、高度预算、验证清单 | 出产物时 |
+| `references/artifacts.md` | md / intro / html / 海报规范、高度预算、验证清单 | 出产物时 |
 
 分档加载不只是省上下文：**档位规则和档位一起到位**，避免写初探时被深度档的要求带偏。
 
@@ -89,7 +90,11 @@ git clone https://github.com/Chrissish/oss-repo-teardown.git \
 
 ## 产物长什么样
 
-三件产物共用一套设计 token，串行生成（文档 → 网页 → 海报），改一处下游跟进。
+四件产物共用一套设计 token，串行生成（文档 → 介绍 → 网页 → 海报），改一处下游跟进。
+
+**项目介绍 `intro.md`：≤500 字，五段。** 每档都写，长短与档位无关——初探档也写 400 字上下，它比 `brief.md` 长是正常的。五段是定位、机制、门槛、边界、适合，段间空一行、段内不折行，贴进列表页、群消息、README 首段都不用改。**500 是上限不是配额**，撑不满就写 350。
+
+**四件产物的中文走同一套句式规则。** 指称定一个词（本项目 / 本工具 / 本服务），全篇不换；不写「不是…而是…」这类对偶骨架；不用「它」「这套东西」承担判断；叙述句 ≤35 字。AI 味几乎不来自用词，来自句式骨架——每段一句对偶收尾、每段同一个代词开头，读起来就是翻译稿。
 
 **海报组**：1080×1440（3:4，自媒体标准尺寸），导出 2160×2880。每张只承担一个结论，组内同一信息层不得出现两张，相邻两张不得使用同一种主视觉。
 
@@ -151,7 +156,7 @@ oss-repo-teardown/
 │   ├── tier-overview.md     全貌档
 │   ├── tier-deep.md         深度档
 │   ├── diagrams.md          图面手册：六骨架 + 五语法 + 配色
-│   └── artifacts.md         产物手册：md / html / 海报
+│   └── artifacts.md         产物手册：md / intro / html / 海报
 ├── assets/
 │   ├── poster-3x4.html      海报骨架，五套主题已内联（1080×1440）
 │   ├── themes.css           10 组配色 token（5 套 × 深浅）
@@ -189,17 +194,18 @@ MIT
 
 ## English
 
-**Point it at a repository. Get back three artifacts you can actually use: a report, a web page, and a poster set.**
+**Point it at a repository. Get back four artifacts you can actually use: a report, a 500-character intro, a web page, and a poster set.**
 
 This is not another README summary. The problem it solves: a repo analysis usually fails not because information is missing, but because **the wrong amount of it is handed to the wrong reader**.
 
 The skill splits output into three tiers — *brief* (60 seconds, one diagram), *overview* (8 minutes, three diagrams), *deep dive* (40 minutes, full review material) — and **the reader picks the tier, not the model**. Before writing anything it classifies the project shape (platform / library / CLI / app / paper reproduction / spec), because a React state library and an inference engine cannot share a diagram skeleton.
 
-Four principles:
+Five principles:
 
 1. **Classify shape before choosing a skeleton.** Six shapes, six skeletons.
 2. **The reader chooses depth.** The model only grades and recommends.
 3. **Conclusions occupy area, not footnotes.** Layers the repo doesn't ship are still drawn — dashed, greyed, labelled "build this yourself". Negative space is information.
-4. **Information descends:** poster ⊆ page ⊆ document. A fact in the poster that isn't in the document is fabricated.
+4. **Information descends:** poster ⊆ page ⊆ document, intro ⊆ document. A fact in the poster that isn't in the document is fabricated.
+5. **Write the pattern away before polishing the prose.** No "not X but Y" couplets, no vague pronouns, no abstract nouns as subjects. The intro and the poster copy follow the same spec as the report.
 
 Install as a WorkBuddy skill (clone into `~/.workbuddy/skills/`), or feed `SKILL.md` + the three `references/` files to any model as a constraint prompt.

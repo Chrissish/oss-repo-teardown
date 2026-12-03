@@ -6,6 +6,13 @@
     2. 替换 <nav> 里的目录项、<article> 里的正文（内容只来自同名 .md）
     3. 图片用内联 <svg>，配色一律写 var(--c-*) 或 currentColor，切主题才会跟着变
   初探档请删掉 <aside> 与目录，改成一图流首屏，不滚动即可看完。
+
+  文案（四件产物同源，细则见 references/core.md 的「文风」节）：
+    h1 写结论，不写「XX 项目分析」；副标题交代坐标系与读者，不写「本文将从…展开」。
+    判断句 .lead 从 md 原样搬，不改写 —— 改写一次要同步三处。
+    callout 给条件与后果，不写「建议评估」「需谨慎」。
+    一个指称用到底：本项目 / 本工具 / 本服务，不用「它」「这套东西」。
+    不用「不是…而是…」，不写「适合…的人」，不用程度词代替数字。
 -->
 <html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -149,11 +156,11 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.7;margin-top:18px;let
     <div class="meta">档位：全貌 · 文档评级：<strong>A</strong> · 取材：L1 全量 + L2 关键契约 · 降级：无</div>
 
     <h2 id="s0">0 · 结论摘要<span class="mark">必读</span></h2>
-    <div class="lead">三句话给完：它是什么、骨架是什么、最大限制是什么。</div>
+    <div class="lead">三句话给完：是什么、骨架长什么样、最大的限制在哪。</div>
     <p>补充一句代价或前提。读者读完这一节就应该能决定要不要继续往下读。</p>
 
     <h2 id="s1">1 · 定位与替代方案<span class="mark">必读</span></h2>
-    <div class="lead">每节第一段必须是判断句，不能是背景铺垫。</div>
+    <div class="lead">先给判断，再给依据；判断句放这，别写成背景铺垫。</div>
     <table>
       <thead><tr><th>方案</th><th>代价</th><th>适用</th></tr></thead>
       <tbody>
@@ -163,7 +170,7 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.7;margin-top:18px;let
     </table>
 
     <h2 id="s2">2 · 骨架<span class="mark">必读</span></h2>
-    <div class="lead">一句话说清分几层、层间方向、谁跟谁不通信。</div>
+    <div class="lead">分几层、层间往哪个方向、哪两层不通信，一句话说完。</div>
     <figure>
       <!-- 内联 SVG：viewBox 固定，宽度交给容器；颜色写 var(--c-*) -->
       <svg viewBox="0 0 720 240" role="img" aria-label="骨架示意">
@@ -171,7 +178,7 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.7;margin-top:18px;let
           orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--muted)"/></marker></defs>
         <rect x="8" y="70" width="150" height="70" rx="8" fill="var(--c-neutral)" stroke="var(--line)"/>
         <text x="83" y="100" text-anchor="middle" font-size="13" fill="var(--muted)">外部调用</text>
-        <text x="83" y="120" text-anchor="middle" font-size="11" fill="var(--muted)">谁在调它</text>
+        <text x="83" y="120" text-anchor="middle" font-size="11" fill="var(--muted)">谁在调用</text>
         <line x1="166" y1="105" x2="222" y2="105" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#ar)"/>
         <text x="194" y="96" text-anchor="middle" font-size="10" fill="var(--muted)">请求</text>
         <!-- 本仓库 = 主色：填充用主色的低配，描边用主色实线；缺失层 = 强调色虚线 -->
@@ -190,7 +197,7 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.7;margin-top:18px;let
     </figure>
 
     <h2 id="s5">5 · 边界与决策<span class="mark">必读</span></h2>
-    <div class="lead">给「可以 / 不可以」，不给「视情况而定」。</div>
+    <div class="lead">给可以或不可以，不给「视情况而定」。</div>
     <div class="callout ok">能用：条件写具体，带上型号或量级。</div>
     <div class="callout risk">不能用：写清哪一条不满足，以及不满足的后果。</div>
 

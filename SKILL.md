@@ -2,11 +2,11 @@
 name: oss-repo-teardown
 display_name: 开源项目解读分析
 display_name_en: Open-Source Project Teardown
-description: 阅读并拆解开源技术仓库，按「初探 / 全貌 / 深度」三档产出分析产物——Markdown 事实源、单文件 HTML 阅读页、3:4 海报组。当用户给出 GitHub 地址或本地仓库路径并要求分析项目、讲清架构、做技术选型判断、画架构图、做项目初探海报，或要求撰写一份约束其他模型做仓库分析的提示词时使用。关键词：开源仓库分析, 仓库拆解, 项目初探, 架构图, 技术选型报告, repo analysis, architecture teardown.
-description_zh: 面向开源仓库的分级解读引擎。先判项目形态（平台 / 库 / 工具 / 应用 / 算法复现 / 规范）再选架构图骨架，按文档可信度评级把产物分成初探、全貌、深度三档，由使用者选档而不是模型猜。每档交付三件互相约束的产物：Markdown 事实源、零依赖单文件 HTML、1080×1440 海报组，附带海报渲染脚本与两套版式模板。触发词：开源项目解读、仓库分析、架构拆解、技术选型、初探海报、写一份仓库分析提示词。
-description_en: A tiered reading engine for open-source repositories. Classifies project shape first (platform / library / CLI / app / paper reproduction / spec) to pick the right diagram skeleton, grades documentation credibility, then produces brief, overview, or deep-dive artifacts — the reader chooses the depth, never the model. Each tier ships three mutually constrained artifacts — a Markdown source of truth, a zero-dependency single-file HTML reader, and a 1080x1440 3:4 poster set, plus a poster render script and two layout templates. Use for repo analysis, architecture teardown, build-vs-adopt decisions, project briefs, or writing a constraint prompt for another model.
+description: 阅读并拆解开源技术仓库，按「初探 / 全貌 / 深度」三档产出分析产物——Markdown 事实源、≤500 字五段项目介绍、单文件 HTML 阅读页、3:4 海报组。当用户给出 GitHub 地址或本地仓库路径并要求分析项目、讲清架构、做技术选型判断、画架构图、做项目初探海报、写一段项目介绍，或要求撰写一份约束其他模型做仓库分析的提示词时使用。关键词：开源仓库分析, 仓库拆解, 项目初探, 项目介绍, 架构图, 技术选型报告, repo analysis, architecture teardown.
+description_zh: 面向开源仓库的分级解读引擎。先判项目形态（平台 / 库 / 工具 / 应用 / 算法复现 / 规范）再选架构图骨架，按文档可信度评级把产物分成初探、全貌、深度三档，由使用者选档而不是模型猜。每档交付四件互相约束的产物：Markdown 事实源、≤500 字的五段项目介绍、零依赖单文件 HTML、1080×1440 海报组，附带海报渲染脚本与两套版式模板。全部中文按同一套反翻译腔句式规则写。触发词：开源项目解读、仓库分析、架构拆解、技术选型、初探海报、项目介绍、写一份仓库分析提示词。
+description_en: A tiered reading engine for open-source repositories. Classifies project shape first (platform / library / CLI / app / paper reproduction / spec) to pick the right diagram skeleton, grades documentation credibility, then produces brief, overview, or deep-dive artifacts — the reader chooses the depth, never the model. Each tier ships four mutually constrained artifacts — a Markdown source of truth, a five-paragraph project intro under 500 characters, a zero-dependency single-file HTML reader, and a 1080x1440 3:4 poster set. Chinese copy throughout follows one anti-translationese sentence-pattern spec. Use for repo analysis, architecture teardown, build-vs-adopt decisions, project briefs, or writing a constraint prompt for another model.
 category: development
-version: 1.8.0
+version: 1.9.0
 author: Chrissish
 tags:
   - repo-analysis
@@ -25,12 +25,13 @@ agent_created: true
 
 本技能把产物分成三档，**由用户选档**，并强制每张图回答「读者拿它做什么判断」。
 
-四条底层原则：
+五条底层原则：
 
 1. **先判形态，再选骨架。** 库、CLI、平台、论文复现不该用同一张图。
 2. **档位由读者选。** 只负责评级和给建议，不替读者决定花多少时间。
 3. **结论用面积表达，不用小字表达。** 重要的事占据图面，次要的才进注释。
-4. **三件产物信息降序：** 海报 ⊆ HTML ⊆ 文档。
+4. **四件产物，信息只向下流：** 海报 ⊆ HTML ⊆ 文档，项目介绍 ⊆ 文档。
+5. **文字先禁句式，再谈文风。** 对偶句、含糊指代、抽象主语一律删。
 
 ## 工作流
 
@@ -39,7 +40,7 @@ agent_created: true
 阶段 1  形态判定（六类之一，决定主图骨架）
 阶段 2  取材 + 文档可信度评级（L1 → L2 → L3）
 阶段 3  ⛔ 输出评级卡 + 三档菜单，停止，等用户选档
-阶段 4  串行产出：md（事实源）→ html → 海报
+阶段 4  串行产出：md（事实源）→ intro（≤500 字介绍）→ html → 海报
 ```
 
 ### 阶段 0 · 确认输入
@@ -50,7 +51,7 @@ agent_created: true
 |---|---|---|
 | 视觉体系 | 主题 A 素灰 · 浅色（`assets/themes.css`） | 其余四套主题之一，或品牌色；换色须重新声明「颜色→语义」映射 |
 | 海报比例 | 3:4 · 1080×1440 | 16:9 / 1:1 / 9:16 |
-| 产物集合 | 报告 + HTML + 海报三件 | 只要报告 / 只要 HTML（仍先写 md） |
+| 产物集合 | 报告 + 项目介绍 + HTML + 海报四件 | 只要报告 / 只要 HTML（仍先写 md；项目介绍成本最低，任何情况都不省） |
 | 仓库数量 | 单个 | 多个时主图改为**横向对比矩阵**（行=维度，列=仓库），不画两张独立架构图让读者自己比 |
 | 产物目录 | `./<repo-name>/` | 用户指定路径 |
 
@@ -112,7 +113,11 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 
 ### 阶段 4 · 串行产出
 
-顺序不可并行：**md（唯一事实源）→ html → 海报**。改一处，先改文档再同步下游。
+顺序不可并行：**md（唯一事实源）→ `intro.md` → html → 海报**。介绍在文档之后写——它只做压缩，不做探索。改一处，先改文档再同步下游。
+
+**每档都写 `intro.md`**：五段（定位 / 机制 / 门槛 / 边界 / 适合），≤500 字，目标 320–480，段间空行、段内不折行。它比 `brief.md` 长是正常的，**500 是上限不是配额**，撑不满就写 350。结构与正例见 `artifacts.md` 第 2 章。
+
+**四件产物的中文用同一套句式规则**（`core.md`「文风」节）：指称定一个词全篇不换、零「不是…而是…」、零含糊指代、叙述句 ≤ 35 字。海报与图内文字要单独再过一遍——字越少，对偶句和「它」越刺眼。
 
 **进阶段 4 先做一件事：按用户选的档位加载对应的 rules 文件**——`tier-brief.md` / `tier-overview.md` / `tier-deep.md` 三选一，不要多读；`artifacts.md` 任何档位都要读。
 
@@ -127,12 +132,12 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 | 时长 / 字数 | 60 秒 / ≤500 | 8 分钟 / 1200–2000 | 40 分钟 / ≤6000 |
 | 图 | 1 张主图（+ 至多 1 张边界小图） | 3 张 | 3–5 张 |
 | 代码结构 | 完全不出现 | 不出现 | 模块级 + 入口文件 |
-| 交付 | `brief.md` `brief.html` `brief-poster.png` | `overview.md` `overview.html` `posters/` | `report.md` `index.html` `posters/` |
+| 交付 | `brief.md` `intro.md` `brief.html` `brief-poster.png` | `overview.md` `intro.md` `overview.html` `posters/` | `report.md` `intro.md` `index.html` `posters/` |
 | 规则文件 | `tier-brief.md` | `tier-overview.md` | `tier-deep.md` |
 
 三档各自独立成立，**档位内闭环**——初探产物不得引用深度档结论（「详见模块拆解」）。
 
-## 不可让步的六条
+## 不可让步的七条
 
 1. **图纸坐标系是运行时系统，不是仓库目录。** 按形态该有但仓库没提供的层，必须画在图上，虚线 + 灰填充 + 标注「你要自己补」。**负空间是信息。**
 2. **文档写了 "not included" 的东西必须上图，不能只写进风险表。** 放进风险章等于降级为选读，而它通常是第一决策依据。
@@ -140,6 +145,7 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 4. **层内写职责不写名字，层间箭头必带标签。** 目录名、类名一律不上图；裸箭头丢掉了读者判断瓶颈的唯一依据。
 5. **数字必须可溯源。** 找不到出处的标 `[推断]` 或删掉。把自己推导的数字当范例，是整个流程最容易带坏下游的地方。
 6. **相邻两张海报不得使用同一种主视觉形态。** 纵向堆叠之后必须换横向；形态相同、内容不同，读者仍觉得「这两张一样」。
+7. **四件产物的文字同源同指称。** 一个指称用到底，不写「不是…而是…」，不用「它」承担判断。文风是产物的一部分，不是最后一道润色。
 
 ## 按需加载
 
@@ -162,7 +168,7 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 | 初探 | `references/tier-brief.md` | 五问边界、主图要求、`brief.md` 结构、≤500 字预算、单张定位层海报、专项自检 |
 | 全貌 | `references/tier-overview.md` | 减法原则、保留/删除清单、`overview.md` 结构、1200–2000 字预算、三层海报分工、专项自检 |
 | 深度 | `references/tier-deep.md` | 九节结构、≤6000 字预算、四类证据全开、4–6 张海报分工、专项自检 |
-| 全部档位 | `references/artifacts.md` | 三件产物的一致性铁律、md/html 规范、海报版面规则与高度预算 |
+| 全部档位 | `references/artifacts.md` | 四件产物的一致性铁律、md 与 intro 规范、html 规范、海报版面规则与高度预算 |
 
 ## 如果用户要的是一份「提示词」
 

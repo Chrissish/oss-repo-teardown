@@ -50,6 +50,14 @@
     等宽编号 / 元信息 26 ≈8pt   靠位置识别，不靠读，字距 +.1em
     下限 28px（辅助信息 26），上限 60px。中间不塞 29、31、33 这种「差一点点」的号。
 
+  ── 文案：图上的字要像人话（详见 references/core.md 文风节）──
+    h1 写结论，不写对仗：「网关只做转发，不做重试」合格，
+      「不止于转发，更是治理」不合格 —— 后者没给任何事实。
+    结论条用正文里最好的那一句，要能被证伪；不写「显著提升可维护性」。
+    层名 ≤4 字、芯片 2–6 字、注释一句；装不下就删信息，不缩字号。
+    图上不出现「它」，直接写「本仓库」「这个队列」「显卡」。
+    全文不用「不是…而是…」；箭头标签只放动词，图例只放名词短语。
+
   ── 描边：一律 ≥ 2px ──────────────────────────────────────
     1px 缩到 350px 剩 0.32px，框线糊成灰雾；2px 剩 0.65px 刚好可见。
     容器/芯片/表格线 2px，连接线 2px，责任色条 7px（内缩 6px 避开圆角）。
@@ -254,10 +262,10 @@ h1 em{font-style:normal;color:var(--b700)}
     <span>定位 · 1 / 3</span>
   </div>
 
-  <!-- 标题写结论，不写「架构图」 -->
-  <h1>一句话说清<br>它在系统里的<em>位置</em></h1>
+  <!-- 标题写结论，不写「架构图」；示例句可直接换成被测仓库的真实结论 -->
+  <h1>请求经网关分流<br><em>写路径同步落库</em></h1>
 
-  <p class="lead">一行导语，写最容易被误解的那件事</p>
+  <p class="lead">网关只做转发和鉴权，重试留在调用方</p>
 
   <div class="figure">
   <svg viewBox="0 0 948 894" xmlns="http://www.w3.org/2000/svg"
@@ -344,7 +352,7 @@ h1 em{font-style:normal;color:var(--b700)}
       <text x="802" y="486" text-anchor="middle">状态存储</text>
     </g>
     <line class="h-own" x1="170" y1="528" x2="920" y2="528"/>
-    <text class="cd" x="170" y="560">执行层 · 一句话说它怎么跑</text>
+    <text class="cd" x="170" y="560">执行层 · 三个执行器各管一类动作</text>
     <g class="ct">
       <rect class="c-own" x="170" y="578" width="170" height="58" rx="10"/>
       <text x="255" y="616" text-anchor="middle">模块一</text>
@@ -356,7 +364,6 @@ h1 em{font-style:normal;color:var(--b700)}
       <text x="822" y="616" text-anchor="middle">模块四</text>
     </g>
     <text class="cd" x="170" y="678">哪几个是关键路径，哪几个可以略过</text>
-
     <line class="flow" x1="300" y1="698" x2="300" y2="734" marker-end="url(#ar)"/>
     <text class="al" x="316" y="726">加载 / 调用</text>
 
@@ -382,8 +389,8 @@ h1 em{font-style:normal;color:var(--b700)}
     <span><i class="k3"></i>外部与硬件</span>
   </div>
 
-  <!-- 结论条 ≤20 字，必须一行 -->
-  <div class="gate">一句话说清它替代了什么</div>
+  <!-- 结论条 ≤18 字，必须一行；用正文里最好的那一句，能被证伪 -->
+  <div class="gate">网关退出主链路后，重试挪到调用方</div>
 
 </body>
 </html>
