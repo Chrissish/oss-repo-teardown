@@ -169,11 +169,18 @@ html[data-theme="e-dark"]{
    mono    等宽 —— 只给纯拉丁与数字：编号、仓库名、代码。
             中文没有等宽字形，会回落到黑体，不要用 mono 排中文。
 
+   text 的栈是「拉丁在前、汉字在后」：system-ui 在 macOS 上是 SF Pro、
+   Windows 上是 Segoe UI，两者都不含汉字，逐字回退到苹方。这样混排里的
+   Windows / NVIDIA / FFmpeg / 版本号走专业拉丁字形，汉字仍是屏幕优化的
+   苹方。反过来写成苹方优先，拉丁也由苹方提供，字距偏散、数字不成组，
+   跟中文方块摆在一起会显得两块东西拼贴。
+
    字重只到 600。苹方没有 Bold，700 是浏览器合成的：笔画黏连、
    字面发黑，越大越像标题党。body 上加 font-synthesis:none 拦住它。
+   SF Pro 有真 Bold，但汉字仍走苹方——混排时 700 只有拉丁变粗，会裂开。
    ═════════════════════════════════════════════════════════════ */
 :root{
   --font-display:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",serif;
-  --font-text:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  --font-text:system-ui,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --font-mono:"SF Mono",Menlo,Consolas,monospace;
 }

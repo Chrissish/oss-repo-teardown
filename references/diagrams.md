@@ -264,15 +264,27 @@ n7  #18191C   主文字
 | 声部 | 字体栈 | 只出现在 |
 |---|---|---|
 | 宋体 display | `"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",serif` | 图外的结论位：海报大标题、结论条，阅读页 h1 / h2 / 判断句 |
-| 黑体 text | `"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif` | 其余全部，含图内所有文字 |
+| 黑体 text | `system-ui,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif` | 其余全部，含图内所有文字 |
 | 等宽 mono | `"SF Mono",Menlo,Consolas,monospace` | 纯拉丁与数字：L0/L1 编号、仓库名、代码、版本号 |
 
 **为什么标题要用宋体。** 压过饱和的底色本身是软的，黑体 700 的大标题会把画面顶硬——颜色往下退，字往上顶，两股劲拧着。宋体横细竖粗，笔画自带软度，跟灰底、低饱和的藏蓝赭石同一种气质。它是整张图唯一的「纸感」来源，也是系列辨识度所在。
+
+**黑体栈里拉丁在前、汉字在后。** `system-ui` 在 macOS 上是 SF Pro、Windows 上是 Segoe UI，两者都不含汉字，逐字回退到苹方。技术图里混排很密——`Windows + NVIDIA`、`FFmpeg 0.1.5`、`Apple Silicon`、版本号——苹方自带的拉丁字距偏散，数字不成组，跟中文方块摆一起像两块东西拼贴。让 system-ui 接拉丁，是零成本的改进：不加字体文件，还能跟着平台走。
+
+反过来写（苹方优先）是默认会犯的错：`"PingFang SC",...` 会让拉丁也由苹方提供。**判断方法**：截一小块混排行，看 `Windows` 的 W 是不是比旁边的汉字明显松。松就是拉丁没分出来。
 
 两条边界：
 
 - **图内不换族。** 层名、芯片、注释、图例全部黑体。层名换宋体会在 144px 左栏里发虚，还会跟芯片挤在一起。
 - **等宽不排中文。** 中文没有等宽字形，会回落到系统黑体，一行里出现两种字重。只有纯拉丁/数字的片段才交给 mono。
+
+### 换衬线？先看代价
+
+有人会想到思源黑体（Source Han Sans / Noto Sans SC）——字重全、拉丁专业、跨平台一致。实测结论：**32px 以上思源比苹方细，28px 的注释句缩到 350px 会发虚**，要把正文提到 Medium 500 才追平苹方 Regular 的实度；而思源没有 SemiBold 600，层名那一级得用 700 顶着。
+
+更要紧的是文件：`file://` 下 Chrome 加载本地字体走 CORS，会直接 `NetworkError`，`render_poster.py` 又是用 `file://` 截图的。要用 @font-face 就得把渲染改成起本地 http 服务，或者把字体装进系统（`~/Library/Fonts/`）走字体名匹配。后者更省事，但换台机器就没了。
+
+真要做跨平台一致，子集化到 GB2312（约 8000 字）后单字重 woff2 约 1MB，三个字重 3MB——**这是唯一值得付的体积**：它在 Windows 上不出雅黑、在 Linux 上不出 Noto 回退，同一份 HTML 在哪跑都一样。只在 macOS 出图的话，苹方 + system-ui 拉丁已经够好，不必付这 3MB。
 
 ## 字重：只到 600，不要 700
 
