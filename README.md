@@ -161,9 +161,15 @@ oss-repo-teardown/
 │   ├── poster-3x4.html      海报骨架，五套主题已内联（1080×1440）
 │   ├── themes.css           10 组配色 token（5 套 × 深浅）
 │   └── page-reader.html     阅读页骨架，零依赖
-└── scripts/
-    ├── render_poster.py     HTML → 2160×2880 PNG，带尺寸校验
-    └── count_intro.py       按统一口径核 intro.md 字数（分段 + 总计）
+├── scripts/
+│   ├── render_poster.py     HTML → 2160×2880 PNG，带尺寸校验
+│   ├── count_intro.py       按统一口径核 intro.md 字数（分段 + 总计）
+│   └── pack.sh              打市场包到 dist/（顶层平铺）
+├── docs/
+│   ├── preview-poster.png   海报模板预览
+│   ├── preview-page.png     阅读页模板预览
+│   └── themes/              配色评审板：10 组 token 实渲 + sync_board.py
+└── dist/                    打包产物（不入库）
 ```
 
 渲染海报（第三段 hash 选主题，缺省 `a-light`）：
@@ -175,6 +181,15 @@ python3 scripts/render_poster.py "assets/poster-3x4.html#b-dark" out/poster-dark
 ```
 
 脚本自动找本机 Chrome，用独立临时 profile 启动 headless，渲染后校验像素尺寸；尺寸不符会列出三条排查方向（容器没固定尺寸 / 内容溢出 / 旧版 Chrome 忽略缩放参数）。
+
+打包分发：
+
+```bash
+./scripts/pack.sh
+# → dist/oss-repo-teardown-market.zip   11 个文件，顶层平铺，解压即 skill 目录
+```
+
+只装 `SKILL.md` / `assets/` / `references/` / `scripts/`。README、CHANGELOG、docs、dist 不进包——包里多一份文档，加载它的模型就会多读一份不存在于实现里的描述。
 
 ## 边界
 

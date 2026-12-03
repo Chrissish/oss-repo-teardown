@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>配色评审 · 五套主张</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:2160px;height:1600px;overflow:hidden}
+  body{
+    background:#EFEFF2;color:#1B1F26;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+    padding:52px 56px 40px;-webkit-font-smoothing:antialiased;
+  }
+  header{display:flex;align-items:baseline;gap:24px;padding-bottom:16px;
+    border-bottom:3px solid #C9CCD3}
+  h1{font-size:42px;font-weight:750;letter-spacing:-.01em}
+  header p{font-size:23px;color:#5A6270}
+  header .hint{margin-left:auto;font-size:20px;color:#7A8290}
+
+  .grid{display:flex;gap:32px;margin-top:26px}
+  .col{width:384px}
+
+  .chead{display:flex;align-items:center;gap:14px;height:62px}
+  .tag{width:44px;height:44px;border-radius:10px;display:flex;
+    align-items:center;justify-content:center;font-size:24px;font-weight:700;
+    font-family:"SF Mono",Menlo,monospace;color:#fff}
+  .col[data-k="A"] .tag{background:#4D628B}
+  .col[data-k="B"] .tag{background:#306053}
+  .col[data-k="C"] .tag{background:#564E9D}
+  .col[data-k="D"] .tag{background:#35496C}
+  .col[data-k="E"] .tag{background:#305C62}
+  .chead h2{font-size:29px;font-weight:700;line-height:1.1}
+  .chead .en{font-size:15px;letter-spacing:.1em;color:#7A8290;
+    font-family:"SF Mono",Menlo,monospace;margin-top:4px}
+
+  .swatch{display:flex;gap:7px;margin:10px 0 14px}
+  .swatch div{flex:1;height:50px;border-radius:8px;border:1px solid rgba(0,0,0,.12);
+    display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}
+  .swatch span{font-size:13px;font-family:"SF Mono",Menlo,monospace;
+    background:rgba(255,255,255,.84);border-radius:3px;padding:1px 3px}
+
+  img.shot{width:384px;height:512px;display:block;border-radius:10px;
+    box-shadow:0 2px 10px rgba(20,26,40,.14)}
+  img.shot.dark{margin-top:16px}
+
+  .note{margin-top:18px;font-size:19px;line-height:1.5;color:#3C444F}
+  .note b{font-weight:650;color:#1B1F26}
+
+  footer{margin-top:24px;padding-top:16px;border-top:2px solid #D6D9DF;
+    display:flex;gap:16px;align-items:baseline;font-size:21px;color:#3C444F}
+  footer .key{font-weight:700;color:#1B1F26;white-space:nowrap;flex:none}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>配色评审</h1>
+  <p>五套主张 × 深浅 · 同一版式同一内容，只有色值不同</p>
+  <span class="hint">缩略尺寸 ≈ 手机上实际看到的大小</span>
+</header>
+
+<div class="grid">
+
+  <section class="col" data-k="A">
+    <div class="chead">
+      <div class="tag">A</div>
+      <div><h2>素灰</h2><div class="en">NEUTRAL · INDIGO</div></div>
+    </div>
+    <div class="swatch">
+      <div style="background:#E2E3E6"><span>E2E3E6</span></div>
+      <div style="background:#4D628B"><span>4D628B</span></div>
+      <div style="background:#795E39"><span>795E39</span></div>
+    </div>
+    <img class="shot" src="a-light.png" alt="A 浅色">
+    <img class="shot dark" src="a-dark.png" alt="A 深色">
+    <div class="note"><b>默认档。</b>无彩灰纸，不跟任何色抢，蓝与赭压上去最清楚。</div>
+  </section>
+
+  <section class="col" data-k="B">
+    <div class="chead">
+      <div class="tag">B</div>
+      <div><h2>暖砂纸</h2><div class="en">SAND · PINE</div></div>
+    </div>
+    <div class="swatch">
+      <div style="background:#F6F1E8"><span>F6F1E8</span></div>
+      <div style="background:#306053"><span>306053</span></div>
+      <div style="background:#8B5A39"><span>8B5A39</span></div>
+    </div>
+    <img class="shot" src="b-light.png" alt="B 浅色">
+    <img class="shot dark" src="b-dark.png" alt="B 深色">
+    <div class="note"><b>最亮最暖。</b>长图一路滑下来最不累眼，也最像印出来的白皮书。</div>
+  </section>
+
+  <section class="col" data-k="C">
+    <div class="chead">
+      <div class="tag">C</div>
+      <div><h2>石墨夜</h2><div class="en">GRAPHITE · VIOLET</div></div>
+    </div>
+    <div class="swatch">
+      <div style="background:#DAD8E3"><span>DAD8E3</span></div>
+      <div style="background:#564E9D"><span>564E9D</span></div>
+      <div style="background:#836235"><span>836235</span></div>
+    </div>
+    <img class="shot" src="c-light.png" alt="C 浅色">
+    <img class="shot dark" src="c-dark.png" alt="C 深色">
+    <div class="note"><b>反差最强。</b>深色是主场，适合做系列里那一两张重音页。</div>
+  </section>
+
+  <section class="col" data-k="D">
+    <div class="chead">
+      <div class="tag">D</div>
+      <div><h2>雾蓝</h2><div class="en">FROST · NAVY</div></div>
+    </div>
+    <div class="swatch">
+      <div style="background:#EDF1F7"><span>EDF1F7</span></div>
+      <div style="background:#35496C"><span>35496C</span></div>
+      <div style="background:#795B31"><span>795B31</span></div>
+    </div>
+    <img class="shot" src="d-light.png" alt="D 浅色">
+    <img class="shot dark" src="d-dark.png" alt="D 深色">
+    <div class="note"><b>底最亮。</b>冷白雾面、藏蓝压阵，最透气，也最不挑发布环境。</div>
+  </section>
+
+  <section class="col" data-k="E">
+    <div class="chead">
+      <div class="tag">E</div>
+      <div><h2>墨青</h2><div class="en">SLATE · TEAL</div></div>
+    </div>
+    <div class="swatch">
+      <div style="background:#E8EDEC"><span>E8EDEC</span></div>
+      <div style="background:#305C62"><span>305C62</span></div>
+      <div style="background:#7E5F34"><span>7E5F34</span></div>
+    </div>
+    <img class="shot" src="e-light.png" alt="E 浅色">
+    <img class="shot dark" src="e-dark.png" alt="E 深色">
+    <div class="note"><b>仪器面板。</b>中性底压住青色，讲系统、讲硬件时最有工程味。</div>
+  </section>
+
+</div>
+
+<footer>
+  <span class="key">共同点</span>
+  <span>底色都离开纯白：B 0.88 ≈ D 0.88 ＞ E 0.84 ＞ A 0.77 ＞ C 0.70。亮档靠冷/暖分，中档靠有无色相分，沉档只有 C 的石墨灰。</span>
+</footer>
+
+</body>
+</html>
