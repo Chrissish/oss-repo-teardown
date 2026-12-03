@@ -6,7 +6,7 @@ description: 阅读并拆解开源技术仓库，按「初探 / 全貌 / 深度�
 description_zh: 面向开源仓库的分级解读引擎。先判项目形态（平台 / 库 / 工具 / 应用 / 算法复现 / 规范）再选架构图骨架，按文档可信度评级把产物分成初探、全貌、深度三档，由使用者选档而不是模型猜。每档交付四件互相约束的产物：Markdown 事实源、≤500 字的五段项目介绍、零依赖单文件 HTML、1080×1440 海报组，附带海报渲染脚本与两套版式模板。全部中文按同一套反翻译腔句式规则写。触发词：开源项目解读、仓库分析、架构拆解、技术选型、初探海报、项目介绍、写一份仓库分析提示词。
 description_en: A tiered reading engine for open-source repositories. Classifies project shape first (platform / library / CLI / app / paper reproduction / spec) to pick the right diagram skeleton, grades documentation credibility, then produces brief, overview, or deep-dive artifacts — the reader chooses the depth, never the model. Each tier ships four mutually constrained artifacts — a Markdown source of truth, a five-paragraph project intro under 500 characters, a zero-dependency single-file HTML reader, and a 1080x1440 3:4 poster set. Chinese copy throughout follows one anti-translationese sentence-pattern spec. Use for repo analysis, architecture teardown, build-vs-adopt decisions, project briefs, or writing a constraint prompt for another model.
 category: development
-version: 1.9.3
+version: 1.10.0
 author: Chrissish
 tags:
   - repo-analysis
@@ -115,7 +115,7 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 
 顺序不可并行：**md（唯一事实源）→ `intro.md` → html → 海报**。介绍在文档之后写——它只做压缩，不做探索。改一处，先改文档再同步下游。
 
-**每档都写 `intro.md`**：五段（定位 / 机制 / 门槛 / 边界 / 适合），≤500 字，目标 320–480，段间空行、段内不折行。它比 `brief.md` 长是正常的，**500 是上限不是配额**，撑不满就写 350。结构与正例见 `artifacts.md` 第 2 章。
+**每档都写 `intro.md`**：五段（定位 / 机制 / 门槛 / 边界 / 适合），≤500 字，目标 320–480，段间空行、段内不折行。它比 `brief.md` 长是正常的，**500 是上限不是配额**，撑不满就写 350。结构与正例见 `artifacts.md` 第 2 章。写完必跑 `python3 scripts/count_intro.py <路径>`——它按同一口径分段出数，超限或缺段直接报错，手数一定对不上。
 
 **四件产物的中文用同一套句式规则**（`core.md`「文风」节）：指称定一个词全篇不换、零「不是…而是…」、零含糊指代、叙述句 ≤ 35 字。海报与图内文字要单独再过一遍——字越少，对偶句和「它」越刺眼。
 
@@ -162,6 +162,7 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 | `assets/poster-3x4.html` | 做海报时复制为起点 |
 | `assets/page-reader.html` | 做全貌 / 深度 HTML 时复制为起点。配色同海报主题 A（非纯白底，无绿，红只做风险判定） |
 | `scripts/render_poster.py` | 海报需要导出 PNG 时调用 |
+| `scripts/count_intro.py` | 写完 `intro.md` 必跑一次：核总字数、段数与每段预算 |
 
 第二次（阶段 4 开始前，按档位二选一）：
 

@@ -4,7 +4,7 @@
 
 不是再写一份 README 摘要。它解决的是另一件事——**判断该谁读、该读多少、该看哪张图**。
 
-[English](#english) · [安装](#安装) · [用法](#用法) · [产物](#产物长什么样) · [设计原则](#五条设计原则)
+[English](#english) · [安装](#安装) · [用法](#用法) · [产物](#产物长什么样) · [设计原则](#五条设计原则) · [变更记录](CHANGELOG.md)
 
 ---
 
@@ -52,7 +52,7 @@ git clone https://github.com/Chrissish/oss-repo-teardown.git \
 
 | 文件 | 作用 | 加载时机 |
 |---|---|---|
-| `SKILL.md` | 工作流、卡点、形态表、六条铁律 | 常驻 |
+| `SKILL.md` | 工作流、卡点、形态表、八条铁律 | 常驻 |
 | `references/core.md` | 常驻核心：判据、形态路由、取材评级、证据、文风、降级、禁止、自检 | 每次任务，评级前 |
 | `references/tier-brief.md` | 初探档：五问边界、主图要求、≤500 字结构、单张定位层海报 | 选了初探才读 |
 | `references/tier-overview.md` | 全貌档：减法原则、保留/删除清单、3 图 3 海报分工 | 选了全貌才读 |
@@ -92,7 +92,7 @@ git clone https://github.com/Chrissish/oss-repo-teardown.git \
 
 四件产物共用一套设计 token，串行生成（文档 → 介绍 → 网页 → 海报），改一处下游跟进。
 
-**项目介绍 `intro.md`：≤500 字，五段。** 每档都写，长短与档位无关——初探档也写 400 字上下，它比 `brief.md` 长是正常的。五段是定位、机制、门槛、边界、适合，段间空一行、段内不折行，贴进列表页、群消息、README 首段都不用改。**500 是上限不是配额**，撑不满就写 350。
+**项目介绍 `intro.md`：≤500 字，五段。** 每档都写，长短与档位无关——初探档也写 400 字上下，它比 `brief.md` 长是正常的。五段是定位、机制、门槛、边界、适合，段间空一行、段内不折行，贴进列表页、群消息、README 首段都不用改。**500 是上限不是配额**，撑不满就写 350。字数别手数，跑 `python3 scripts/count_intro.py out/intro.md`，口径与自己报的数对不上就是数错了。
 
 **四件产物的中文走同一套句式规则。** 指称定一个词（本项目 / 本工具 / 本服务），全篇不换；不写「不是…而是…」这类对偶骨架；不用「它」「这套东西」承担判断；叙述句 ≤35 字。AI 味几乎不来自用词，来自句式骨架——每段一句对偶收尾、每段同一个代词开头，读起来就是翻译稿。
 
@@ -155,14 +155,15 @@ oss-repo-teardown/
 │   ├── tier-brief.md        初探档：预算与结构
 │   ├── tier-overview.md     全貌档
 │   ├── tier-deep.md         深度档
-│   ├── diagrams.md          图面手册：六骨架 + 五语法 + 配色
+│   ├── diagrams.md          图面手册：七套骨架 + 五条图面语法 + 配色
 │   └── artifacts.md         产物手册：md / intro / html / 海报
 ├── assets/
 │   ├── poster-3x4.html      海报骨架，五套主题已内联（1080×1440）
 │   ├── themes.css           10 组配色 token（5 套 × 深浅）
 │   └── page-reader.html     阅读页骨架，零依赖
 └── scripts/
-    └── render_poster.py     HTML → 2160×2880 PNG，带尺寸校验
+    ├── render_poster.py     HTML → 2160×2880 PNG，带尺寸校验
+    └── count_intro.py       按统一口径核 intro.md 字数（分段 + 总计）
 ```
 
 渲染海报（第三段 hash 选主题，缺省 `a-light`）：
