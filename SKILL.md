@@ -6,7 +6,7 @@ description: 阅读并拆解开源技术仓库，按「初探 / 全貌 / 深度�
 description_zh: 面向开源仓库的分级解读引擎。先判项目形态（平台 / 库 / 工具 / 应用 / 算法复现 / 规范）再选架构图骨架，按文档可信度评级把产物分成初探、全貌、深度三档，由使用者选档而不是模型猜。每档交付四件互相约束的产物：Markdown 事实源、≤500 字的五段项目介绍、零依赖单文件 HTML、1080×1440 海报组，附带海报渲染脚本与两套版式模板。全部中文按同一套反翻译腔句式规则写。触发词：开源项目解读、仓库分析、架构拆解、技术选型、初探海报、项目介绍、写一份仓库分析提示词。
 description_en: A tiered reading engine for open-source repositories. Classifies project shape first (platform / library / CLI / app / paper reproduction / spec) to pick the right diagram skeleton, grades documentation credibility, then produces brief, overview, or deep-dive artifacts — the reader chooses the depth, never the model. Each tier ships four mutually constrained artifacts — a Markdown source of truth, a five-paragraph project intro under 500 characters, a zero-dependency single-file HTML reader, and a 1080x1440 3:4 poster set. Chinese copy throughout follows one anti-translationese sentence-pattern spec. Use for repo analysis, architecture teardown, build-vs-adopt decisions, project briefs, or writing a constraint prompt for another model.
 category: development
-version: 1.9.1
+version: 1.9.2
 author: Chrissish
 tags:
   - repo-analysis
