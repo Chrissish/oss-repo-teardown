@@ -20,9 +20,9 @@
 |---|---|---|---|
 | 回答的问题 | 这是什么，跟我有没有关系 | 它怎么搭起来的，我该不该用 | 它内部怎么实现，我能不能改 |
 | 阅读时长 | 60 秒 | 8 分钟 | 40 分钟 |
-| 正文字数 | ≤ 500 | 1200–2000 | ≤ 6000 |
-| 图 | 1 张主图 | 3 张 | 3–5 张 |
-| 海报 | 1 张 | 3 张 | 4–6 张 |
+| 正文字数 | ≤ 500 | 1400–2200 | ≤ 6000 |
+| 图 | 1 张主图 | 2 张必选 + 至多 3 张条件图 | 4–7 张 |
+| 海报 | 1 张 | 3 张（最多 4） | 4–6 张 |
 | 代码结构 | 不出现 | 不出现 | 模块级 + 入口文件 |
 
 流程强制在评级后停一次：先给「评级卡 + 三档菜单 + 建议」，等你选完再动手。避免你只想要一张图，模型却已经付了全貌的成本。
@@ -52,10 +52,10 @@ git clone https://github.com/Chrissish/oss-repo-teardown.git \
 
 | 文件 | 作用 | 加载时机 |
 |---|---|---|
-| `SKILL.md` | 工作流、卡点、形态表、八条铁律 | 常驻 |
+| `SKILL.md` | 工作流、卡点、形态表、十条铁律 | 常驻 |
 | `references/core.md` | 常驻核心：判据、形态路由、取材评级、证据、文风、降级、禁止、自检 | 每次任务，评级前 |
 | `references/tier-brief.md` | 初探档：五问边界、主图要求、≤500 字结构、单张定位层海报 | 选了初探才读 |
-| `references/tier-overview.md` | 全貌档：减法原则、保留/删除清单、3 图 3 海报分工 | 选了全貌才读 |
+| `references/tier-overview.md` | 全貌档：减法原则、保留/删除清单、三必选两条件的图清单、3 海报分工 | 选了全貌才读 |
 | `references/tier-deep.md` | 深度档：九节结构、四类证据全开、4–6 张海报分工 | 选了深度才读 |
 | `references/diagrams.md` | 七套骨架画法、五条图面语法、配色 token、SVG 手写要点 | 画图前 |
 | `references/artifacts.md` | md / intro / html / 海报规范、高度预算、验证清单 | 出产物时 |
@@ -74,7 +74,7 @@ git clone https://github.com/Chrissish/oss-repo-teardown.git \
 ```
 把这个项目的全貌讲清楚，我要做技术选型
 ```
-→ 三张图：骨架、主链路、边界决策。不出现任何文件名和类名。
+→ 三到五张图：骨架、主链路，再按需加状态与成本、失败与恢复、扩展与集成。不出现任何文件名和类名。
 
 ```
 我要给团队做架构评审，需要扩展点和风险清单
@@ -108,6 +108,18 @@ git clone https://github.com/Chrissish/oss-repo-teardown.git \
 **字重只到 600。** 苹方最重只到 Semibold，写 700 时浏览器会自己合成加粗：笔画黏连、字面发黑，越大越像标题党。骨架的 `body` 上写了 `font-synthesis:none` 拦住它。
 
 余下的靠**图形承重**：结构由分层框、责任色、连接箭头、等宽编号表达，文字只做标注，图区占内容区 55% 以上。
+
+**图的张数由判断点决定，不由版面配额决定。** 全貌档只有骨架与主链路是必选，往后按需加：仓库有持久化就加「状态与成本」，有断点续跑就加「失败与恢复」，有插件或外部模型接入就加「扩展与集成」。把第五条判断硬压进第三张图，结果是那张图谁都读不懂、正文还漏一段。一张图只回答一个判断，元素超过 12 个就拆一张窄幅图，不压字号。
+
+**手写 SVG 的几何靠算和量，不靠盯。** 坐标从栅格公式来（列宽 = (内容宽 − 间距和) ÷ 列数），框宽从字宽表来（汉字 = 1em，拉丁约 0.58em），同排 `y` 与 `height` 必须字面相同。画完跑一次机检，它用 headless Chrome 实测每个文字块的字形框：
+
+```bash
+python3 scripts/check_figure.py overview.html --width 1400
+python3 scripts/check_figure.py --all posters/src --width 1080
+# 报四类：文字超框、文字出画布、同排/同列近差未对齐、文字重叠
+```
+
+这两类 bug（文字超框、线框差两三像素）缩到 350px 才被发现，就说明前面省了一次脚本。
 
 **底色不用纯白。** 纯白在 OLED 上是最亮的一块，读者划到会被闪一下；纯白加深灰字还会读成「文档截图」，而不是作品。页面底色 `--bg` 和芯片色 `--n0` 是两个 token：`--bg` 永远比 `--n0` 暗一档，层次才是「底 → 容器 → 芯片 → 文字」，内容才浮得起来。
 
@@ -164,6 +176,7 @@ oss-repo-teardown/
 ├── scripts/
 │   ├── render_poster.py     HTML → 2160×2880 PNG，带尺寸校验
 │   ├── count_intro.py       按统一口径核 intro.md 字数（分段 + 总计）
+│   ├── check_figure.py      实测 SVG 文字框：超框 / 出画布 / 未对齐 / 重叠
 │   └── pack.sh              打市场包到 dist/（顶层平铺）
 ├── docs/
 │   ├── preview-poster.png   海报模板预览
@@ -186,7 +199,7 @@ python3 scripts/render_poster.py "assets/poster-3x4.html#b-dark" out/poster-dark
 
 ```bash
 ./scripts/pack.sh
-# → dist/oss-repo-teardown-market.zip   11 个文件，顶层平铺，解压即 skill 目录
+# → dist/oss-repo-teardown-market.zip   13 个文件，顶层平铺，解压即 skill 目录
 ```
 
 只装 `SKILL.md` / `assets/` / `references/` / `scripts/`。README、CHANGELOG、docs、dist 不进包——包里多一份文档，加载它的模型就会多读一份不存在于实现里的描述。

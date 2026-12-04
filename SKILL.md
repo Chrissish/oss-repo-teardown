@@ -6,7 +6,7 @@ description: 阅读并拆解开源技术仓库，按「初探 / 全貌 / 深度�
 description_zh: 面向开源仓库的分级解读引擎。先判项目形态（平台 / 库 / 工具 / 应用 / 算法复现 / 规范）再选架构图骨架，按文档可信度评级把产物分成初探、全貌、深度三档，由使用者选档而不是模型猜。每档交付四件互相约束的产物：Markdown 事实源、≤500 字的五段项目介绍、零依赖单文件 HTML、1080×1440 海报组，附带海报渲染脚本与两套版式模板。全部中文按同一套反翻译腔句式规则写。触发词：开源项目解读、仓库分析、架构拆解、技术选型、初探海报、项目介绍、写一份仓库分析提示词。
 description_en: A tiered reading engine for open-source repositories. Classifies project shape first (platform / library / CLI / app / paper reproduction / spec) to pick the right diagram skeleton, grades documentation credibility, then produces brief, overview, or deep-dive artifacts — the reader chooses the depth, never the model. Each tier ships four mutually constrained artifacts — a Markdown source of truth, a five-paragraph project intro under 500 characters, a zero-dependency single-file HTML reader, and a 1080x1440 3:4 poster set. Chinese copy throughout follows one anti-translationese sentence-pattern spec. Use for repo analysis, architecture teardown, build-vs-adopt decisions, project briefs, or writing a constraint prompt for another model.
 category: development
-version: 1.10.0
+version: 1.11.0
 author: Chrissish
 tags:
   - repo-analysis
@@ -103,8 +103,8 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 规模信号：<源文件数> / 文档 <n> 篇 / 核心目录 <n> 个
 ────────── 可选档位 ──────────
 初探  一张图讲清它是什么、值不值得看      → 1 图 + 1 海报 + ≤500 字
-全貌  骨架 + 一条主链路 + 边界决策        → 3 图 + 3 海报 + 1200–2000 字
-深度  代码结构、扩展点、技术债的完整分析   → 3–5 图 + 4–6 海报 + 全套产物
+全貌  骨架 + 一条主链路 + 边界决策        → 2–5 图 + 3–4 海报 + 1400–2200 字
+深度  代码结构、扩展点、技术债的完整分析   → 4–7 图 + 4–6 海报 + 全套产物
 建议：<档位>，因为 <读者目的 / 文档质量 / 仓库复杂度 三选一说清>
 ─────────────────────────────
 ```
@@ -121,7 +121,11 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 
 **进阶段 4 先做一件事：按用户选的档位加载对应的 rules 文件**——`tier-brief.md` / `tier-overview.md` / `tier-deep.md` 三选一，不要多读；`artifacts.md` 任何档位都要读。
 
+**动笔画图前先写图清单**，每张一行：图号 / 它回答的判断 / 元素数 / 正文哪一节承接它。**张数由判断点定，档位给的只是下限**——全貌是「骨架、主链路」两张必选，第三张起（状态与成本、失败与恢复、扩展与集成）按仓库有没有这回事决定，最多五张。一张图只回答一个判断：出现两个互不相干的问题就拆图，元素超预算就拆成窄幅图，**不压字号、不合并、不删关键信息**。反过来，图上写了正文没提的事，补正文或删元素，二选一。
+
 海报生产链：HTML 内联 SVG 生成 1080×1440 版面 → headless Chrome `--force-device-scale-factor=2` 截图 → 2160×2880 PNG。用 `scripts/render_poster.py` 一次完成渲染与尺寸校验，模板见 `assets/poster-3x4.html`（骨架示例 + 卡片行组件）——**默认那套「四层 + L1 需自建」不是通用形，动笔前先按 `diagrams.md` 的 A / A′ 判定归属**。**字号五档 26/28/32/34/60、描边 ≥ 2px、图区占全图 ≥ 55%、底色用主题 `--bg`（与芯片色 `--n0` 分开，浅色 Y 落在 0.70–0.88，不用纯白）、配色分两层——结构位两色相（主色 + 强调）、判定位一个低饱和警示红（只说「不行」，只用于判定芯片/色条/图例），绿色不进画面；彩度压到 S 30–48%**。**字体三分工：标题宋体、其余黑体（`system-ui` 接拉丁 + 苹方接汉字）、编号等宽；字重只到 600（苹方没有 Bold，700 是浏览器伪造的），图内不换族。SVG 上不写 `font-family` 属性——它会盖掉继承，换字体 token 就不生效了，统一由 `.figure svg{font-family:var(--font-text)}` 接管。** 内置五套主题各带深浅（`assets/themes.css`，换 `data-theme` 即可，版式一根不动）。**一组图 = 一套主题 + 一个模式，深浅不可混用**——深色是另一套光，不是「浅色的重音版」；要出深色就整套出、另存一组。交付前缩到 350px 验三件事：标签读得出、细线还在、数字对得上。细则见 `artifacts.md` 与 `diagrams.md` 的配色章与字体章。
+
+**图写完立刻跑几何检查，不靠肉眼。** `python3 scripts/check_figure.py <html> --width 1400`（海报用 `--width 1080`，整组用 `--all posters/src`）。它用 headless Chrome 实测每个文字块的字形框，报四类问题：文字超框、文字出画布、同排/同列近差未对齐（1.5–14px）、文字重叠。**E 级清零才算画完**，W 级要么修要么说清为什么留着。落笔前的栅格公式、字宽表、基线算法见 `diagrams.md`「落笔前的三个数」——先算后画，这两类 bug 本来就不该出现。
 
 ## 三档速查
 
@@ -129,15 +133,15 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 |---|---|---|---|
 | 回答什么 | 这是什么，跟我有没有关系 | 怎么搭起来的，该不该用 | 内部怎么实现，能不能改 |
 | 读者 | 完全不懂该领域的人 | 中级开发者、选型者 | 架构评审、二次开发者 |
-| 时长 / 字数 | 60 秒 / ≤500 | 8 分钟 / 1200–2000 | 40 分钟 / ≤6000 |
-| 图 | 1 张主图（+ 至多 1 张边界小图） | 3 张 | 3–5 张 |
+| 时长 / 字数 | 60 秒 / ≤500 | 8 分钟 / 1400–2200 | 40 分钟 / ≤6000 |
+| 图 | 1 张主图（+ 至多 1 张边界小图） | 2 张必选 + 至多 3 张条件图（典型 3） | 4–7 张 |
 | 代码结构 | 完全不出现 | 不出现 | 模块级 + 入口文件 |
 | 交付 | `brief.md` `intro.md` `brief.html` `brief-poster.png` | `overview.md` `intro.md` `overview.html` `posters/` | `report.md` `intro.md` `index.html` `posters/` |
 | 规则文件 | `tier-brief.md` | `tier-overview.md` | `tier-deep.md` |
 
 三档各自独立成立，**档位内闭环**——初探产物不得引用深度档结论（「详见模块拆解」）。
 
-## 不可让步的八条
+## 不可让步的十条
 
 1. **图纸坐标系是运行时系统，不是仓库目录。** 按形态该有但仓库没提供的层，必须画在图上，虚线 + 灰填充 + 标注「你要自己补」。**负空间是信息。**
    **反面同样成立：仓库里有的，不许画成缺的。** 调度、队列、编排写在仓库里，就没有「需自建」这一层——缺的只剩驱动、权重、密钥这类外购件。判错的代价不是难看，是全图结论反了：整机被说成半成品。
@@ -148,6 +152,8 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 6. **相邻两张海报不得使用同一种主视觉形态。** 纵向堆叠之后必须换横向；形态相同、内容不同，读者仍觉得「这两张一样」。
 7. **四件产物的文字同源同指称。** 一个指称用到底，不写「不是…而是…」，不用「它」承担判断。文风是产物的一部分，不是最后一道润色。
 8. **图上的每个词都要能回查事实源，且不得跨项目串味。** 芯片词、层名、数字逐个 grep `overview.md` / `report.md`，查不到就重写。连续处理两个仓库时，模板里的示例词（接入网关 / 调度编排 / 模块一）最容易被当内容留下。**跨领域术语是硬信号**：视频项目里出现 P/D 编排、KV cache，推理项目里出现人声分离、FFmpeg 混流，一律视为串味重做。相邻两个项目交付前，互相 grep 一遍对方的专有名词。
+9. **一张图只回答一个判断，图数由判断点定。** 骨架与主链路是必选，其余按仓库有没有这回事加，两张下限、五张上限。把第五条判断压进第三张图，代价是那张图谁都读不懂、正文还漏了一段。图上每个元素都要在正文有落点；正文的关键判断也要有图或表承载，不许只存在于段落里。
+10. **几何不靠眼力，靠公式和脚本。** 同排 `y` 差 3px 是 bug，不是风格；文字贴着框边也是 bug。落笔按栅格算坐标、按字宽表定框宽，画完跑 `check_figure.py`。缩到 350px 才发现的问题，说明前面省了一次脚本。
 
 ## 按需加载
 
@@ -158,18 +164,19 @@ C 级仓库不推初探档——初探只读 L1，L1 不可信则结论错。此
 | 文件 | 内容 |
 |---|---|
 | `references/core.md` | 常驻核心：角色判据、任务输入、流程卡点、形态路由、取材评级、证据标注、文风、读者成本控制、图表通用规则、降级表、通用禁止与自检 |
-| `references/diagrams.md` | 画任何一张图之前读。七套骨架、五条图面语法、五套配色主题与 token、SVG 手写要点、形态轮换清单 |
+| `references/diagrams.md` | 画任何一张图之前读。七套骨架、五条图面语法、落笔前的栅格与字宽算法、五套配色主题与 token、SVG 手写要点、形态轮换清单 |
 | `assets/poster-3x4.html` | 做海报时复制为起点 |
 | `assets/page-reader.html` | 做全貌 / 深度 HTML 时复制为起点。配色同海报主题 A（非纯白底，无绿，红只做风险判定） |
 | `scripts/render_poster.py` | 海报需要导出 PNG 时调用 |
 | `scripts/count_intro.py` | 写完 `intro.md` 必跑一次：核总字数、段数与每段预算 |
+| `scripts/check_figure.py` | 任何内联 SVG 画完必跑：实测文字框，报超框 / 出画布 / 未对齐 / 重叠 |
 
 第二次（阶段 4 开始前，按档位二选一）：
 
 | 用户选的档 | 加载 | 内容 |
 |---|---|---|
 | 初探 | `references/tier-brief.md` | 五问边界、主图要求、`brief.md` 结构、≤500 字预算、单张定位层海报、专项自检 |
-| 全貌 | `references/tier-overview.md` | 减法原则、保留/删除清单、`overview.md` 结构、1200–2000 字预算、三层海报分工、专项自检 |
+| 全貌 | `references/tier-overview.md` | 减法原则、保留/删除清单、`overview.md` 结构、1400–2200 字预算、三必选两条件的图清单、三层海报分工、专项自检 |
 | 深度 | `references/tier-deep.md` | 九节结构、≤6000 字预算、四类证据全开、4–6 张海报分工、专项自检 |
 | 全部档位 | `references/artifacts.md` | 四件产物的一致性铁律、md 与 intro 规范、html 规范、海报版面规则与高度预算 |
 
